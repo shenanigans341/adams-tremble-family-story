@@ -1,0 +1,3858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Libre+Franklin:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+<title>The Adamses &amp; The Trembles — A Family Story (1756–2026)</title>
+<style>
+  :root{
+    --bg:#0a0d13;
+    --bg-elev:#111621;
+    --panel:#151b27;
+    --panel-2:#1b2333;
+    --border:#2a3346;
+    --border-strong:#3c4862;
+    --paper:#f4efe4;
+    --soft:#c2c7d1;
+    --muted:#a6aec0;
+    --faint:#8d95a6;
+    --gold:#c9a45c;
+    --gold-soft:#e5cc95;
+    --wash-a:rgba(201,164,92,.14);
+    --wash-b:rgba(79,168,160,.07);
+    --acc:#c9a45c;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --bodyserif:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --sans:"Libre Franklin",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --bottom-padding:0px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:var(--sans);
+    -webkit-text-size-adjust:100%;
+    overflow:hidden;
+  }
+  button,[role="button"],select,input:not([type="checkbox"],[type="radio"]){min-height:2rem;font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  button:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+    outline:2px solid var(--gold-soft);
+    outline-offset:2px;
+  }
+
+  /* Fixed outer stage atmosphere — eliminates mid-page scroll seams */
+  .stage-bg{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background:var(--bg);
+    overflow:hidden;
+  }
+  .stage-bg::before{
+    content:"";
+    position:absolute;
+    inset:-15%;
+    background:
+      radial-gradient(62% 52% at 82% 8%, var(--wash-a), transparent 65%),
+      radial-gradient(56% 52% at 14% 92%, var(--wash-b), transparent 65%);
+  }
+  .stage-bg::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      repeating-linear-gradient(118deg, transparent 0 124px, rgba(244,239,228,.018) 124px 125px, transparent 125px 248px),
+      radial-gradient(120% 95% at 50% 0%, transparent 52%, rgba(0,0,0,.44) 100%);
+  }
+
+  /* Deck Shell */
+  .deck{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    height:100vh;
+    height:100dvh;
+  }
+
+  /* Top Header & Clickable Progress */
+  .deckhead{
+    flex:none;
+    padding:10px 16px 10px;
+    background:rgba(10,13,19,.98);
+    border-bottom:1px solid rgba(255,255,255,.06);
+    position:relative;
+    z-index:10;
+  }
+  .progress{
+    display:flex;
+    gap:4px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .prog-seg{
+    flex:1;
+    height:18px;
+    min-height:18px;
+    padding:7px 0;
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    position:relative;
+    display:flex;
+    align-items:center;
+  }
+  .prog-seg::before{
+    content:"";
+    width:100%;
+    height:4px;
+    border-radius:2px;
+    background:#262e3f;
+    transition:background .3s ease, box-shadow .3s ease, transform .2s ease;
+  }
+  .prog-seg.passed::before{background:rgba(201,164,92,.65)}
+  .prog-seg.current::before{
+    background:linear-gradient(90deg, var(--gold), var(--paper));
+    box-shadow:0 0 10px rgba(201,164,92,.5);
+    height:5px;
+  }
+  .prog-seg:hover::before{background:var(--gold-soft);transform:scaleY(1.3)}
+  .prog-tip{
+    position:absolute;
+    top:22px;
+    left:50%;
+    transform:translateX(-50%) translateY(4px);
+    background:#171e2c;
+    border:1px solid var(--border-strong);
+    color:var(--paper);
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.03em;
+    white-space:nowrap;
+    padding:5px 9px;
+    border-radius:6px;
+    pointer-events:none;
+    display:none;
+    visibility:hidden;
+    opacity:0;
+    transition:opacity .16s ease, transform .16s ease, visibility .16s ease;
+    box-shadow:0 8px 20px rgba(0,0,0,.45);
+    z-index:30;
+  }
+  .prog-seg:hover .prog-tip,
+  .prog-seg:focus-visible .prog-tip{display:block;visibility:visible;opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (hover:none){ .prog-tip{display:none !important} }
+  .prog-seg:first-child .prog-tip{left:0;transform:translateX(0) translateY(4px)}
+  .prog-seg:first-child:hover .prog-tip,.prog-seg:first-child:focus-visible .prog-tip{transform:translateX(0) translateY(0)}
+  .prog-seg:last-child .prog-tip{left:auto;right:0;transform:translateX(0) translateY(4px)}
+  .prog-seg:last-child:hover .prog-tip,.prog-seg:last-child:focus-visible .prog-tip{transform:translateX(0) translateY(0)}
+
+  .deckmeta{
+    max-width:1120px;
+    margin:6px auto 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    font-size:11px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--faint);
+    overflow:hidden;
+  }
+  .deckmeta-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;overflow:hidden}
+  .deckmeta b{color:var(--paper);font-weight:700;white-space:nowrap;flex:none}
+  .deckmeta-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .deckmeta-right{display:flex;align-items:center;gap:10px;flex:0 1 auto;min-width:0}
+  #slidelabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--muted)}
+  .chapters-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    flex:none;
+    white-space:nowrap;
+    background:rgba(21,27,39,.92);
+    border:1px solid var(--border-strong);
+    color:var(--paper);
+    border-radius:999px;
+    padding:5px 12px;
+    min-height:30px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:border-color .18s ease, background .18s ease;
+  }
+  .chapters-btn:hover{border-color:var(--gold);background:#1c2536}
+
+  /* Slides Viewport & True Directional + Somber Transitions */
+  .slides{flex:1;position:relative;overflow:hidden}
+  .slide{
+    display:none;
+    position:absolute;
+    inset:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    padding:22px 22px 48px;
+    visibility:hidden;
+    opacity:0;
+    pointer-events:none;
+    transform:translate3d(0,0,0);
+    z-index:1;
+  }
+  .slide.active{display:block;visibility:visible;opacity:1;pointer-events:auto;transform:translate3d(0,0,0);z-index:3}
+  .slide.exiting{display:block;visibility:visible;pointer-events:none;z-index:2}
+  .slide.anim-dir{transition:transform .48s cubic-bezier(.22,.82,.26,1), opacity .48s ease}
+  .slide.anim-somber{transition:opacity .72s ease}
+  .slide.enter-fwd{transform:translate3d(44px,0,0);opacity:0}
+  .slide.enter-bwd{transform:translate3d(-44px,0,0);opacity:0}
+  .slide.exit-fwd{transform:translate3d(-44px,0,0);opacity:0}
+  .slide.exit-bwd{transform:translate3d(44px,0,0);opacity:0}
+  .slide.enter-somber,.slide.exit-somber{transform:none;opacity:0}
+
+  @keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes somberFade{from{opacity:0}to{opacity:1}}
+  .slide.active:not([data-tone="somber"]) .inner > *{
+    animation:riseIn .56s cubic-bezier(.2,.8,.25,1) both;
+    animation-delay:calc(var(--stagger-index, 0) * 52ms);
+  }
+  .slide.active[data-tone="somber"] .inner > *{
+    animation:somberFade .9s ease both;
+    animation-delay:0ms;
+  }
+
+  .inner{max-width:1100px;margin:0 auto;position:relative}
+
+  /* Bottom Navigation Chrome */
+  .decknav{
+    flex:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:10px 18px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    border-top:1px solid var(--border);
+    background:rgba(12,16,24,.98);
+    box-shadow:0 -10px 30px rgba(0,0,0,.35);
+    position:relative;
+    z-index:10;
+  }
+  .nav-btn{
+    font-weight:700;
+    font-size:14px;
+    white-space:nowrap;
+    flex:none;
+    border-radius:999px;
+    padding:10px 22px;
+    min-height:42px;
+    cursor:pointer;
+    border:1px solid var(--border-strong);
+    background:transparent;
+    color:var(--paper);
+    transition:transform .16s ease, background .16s ease, border-color .16s ease;
+  }
+  .nav-btn:not(:disabled):hover{transform:translateY(-1px);border-color:var(--gold)}
+  .nav-btn.next{
+    background:linear-gradient(135deg, #faf6ec, var(--gold-soft));
+    color:#0c1018;
+    border-color:var(--gold-soft);
+  }
+  .nav-btn:disabled{opacity:.32;cursor:default}
+  .nav-center{
+    background:transparent;
+    border:1px solid transparent;
+    color:var(--soft);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    padding:8px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:border-color .16s ease, color .16s ease, background .16s ease;
+  }
+  .nav-center:hover{border-color:var(--border-strong);background:rgba(27,35,51,.7);color:var(--paper)}
+  .nav-center b{color:var(--gold-soft)}
+
+  /* Editorial Typography */
+  .kick{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:4px 10px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--acc, var(--gold));
+    margin:0 0 12px;
+  }
+  .kick .no{color:var(--faint);white-space:nowrap}
+  .kick::after{
+    content:"";
+    height:1px;
+    width:min(110px, 24vw);
+    background:linear-gradient(90deg, var(--acc, var(--gold)), transparent);
+  }
+  h1.display, h2.display{
+    font-family:var(--serif);
+    font-weight:800;
+    letter-spacing:-.015em;
+    text-wrap:balance;
+    margin:0;
+  }
+  h1.display{font-size:clamp(48px, 8.8vw, 102px);line-height:.98}
+  h2.display{font-size:clamp(36px, 6vw, 72px);line-height:1.04}
+  h2.display em{font-style:italic;color:var(--gold-soft);font-weight:700}
+  .lede{
+    font-family:var(--bodyserif);
+    font-size:clamp(17.5px, 2.2vw, 22px);
+    line-height:1.62;
+    color:#dfd9cc;
+    max-width:760px;
+    margin:18px 0 0;
+  }
+  .lede b{
+    color:var(--paper);
+    font-weight:600;
+    text-decoration:underline;
+    text-decoration-color:rgba(201,164,92,.48);
+    text-decoration-thickness:1px;
+    text-underline-offset:4px;
+  }
+  .lede.small{
+    font-size:clamp(16px, 1.85vw, 18.5px);
+    color:#c9ced8;
+    max-width:760px;
+  }
+  .lede i{font-style:italic;color:var(--paper)}
+
+  /* Archival Note Callout */
+  .archival-note{
+    margin:20px 0 0;
+    max-width:740px;
+    background:rgba(21,27,39,.72);
+    border:1px solid var(--border);
+    border-left:3px solid var(--acc, var(--gold));
+    border-radius:10px;
+    padding:14px 18px;
+    font-family:var(--bodyserif);
+    font-size:15.5px;
+    line-height:1.58;
+    color:var(--soft);
+  }
+  .archival-note b{color:var(--paper)}
+
+  /* Cover Chapter */
+  .cover-slide{overflow:hidden}
+  .cover-slide .inner{
+    min-height:calc(100vh - 156px);
+    min-height:calc(100dvh - 156px);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:16px 0;
+  }
+  .surname-field{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+    transition:transform .35s ease-out;
+  }
+  .surname-field span{
+    position:absolute;
+    font-family:var(--serif);
+    font-weight:800;
+    letter-spacing:.07em;
+    color:var(--gold-soft);
+    white-space:nowrap;
+    line-height:1;
+    animation:drift var(--dur, 28s) ease-in-out infinite alternate;
+  }
+  .cover-slide:not(.active) .surname-field span{animation-play-state:paused}
+  @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx,16px),var(--dy,-12px),0)}}
+  .cover-crest{position:relative;z-index:2;margin-bottom:14px;opacity:.92}
+  .cover-span{
+    position:relative;
+    z-index:2;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    margin:0;
+  }
+  .cover-title{
+    position:relative;
+    z-index:2;
+    font-family:var(--serif);
+    font-size:clamp(44px, 8.6vw, 106px);
+    line-height:.96;
+    font-weight:900;
+    letter-spacing:-.02em;
+    margin:16px 0 0;
+    text-shadow:0 20px 56px rgba(0,0,0,.72);
+    text-wrap:balance;
+  }
+  .cover-title em{
+    display:block;
+    font-style:italic;
+    font-weight:600;
+    font-size:.54em;
+    margin-top:14px;
+    color:var(--gold-soft);
+    letter-spacing:.01em;
+  }
+  .cover-rule{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:160px;
+    margin:26px auto 0;
+  }
+  .cover-rule span{flex:1;height:1px;background:linear-gradient(90deg, transparent, var(--gold), transparent)}
+  .cover-rule i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold);flex:none}
+  .cover-sub-line{
+    position:relative;
+    z-index:2;
+    margin:16px auto 0;
+    font-size:12.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--soft);
+  }
+  .begin-btn{
+    position:relative;
+    z-index:2;
+    margin-top:32px;
+    padding:14px 32px;
+    min-height:50px;
+    border-radius:999px;
+    border:1px solid var(--gold-soft);
+    background:linear-gradient(135deg, #faf6ec, var(--gold-soft));
+    color:#0b0e14;
+    font-size:15.5px;
+    font-weight:800;
+    letter-spacing:.04em;
+    cursor:pointer;
+    box-shadow:0 14px 36px rgba(201,164,92,.28);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .begin-btn:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(201,164,92,.38)}
+
+  /* Custom SVG Visual Frames */
+  .motif-wrap{
+    margin:24px 0 0;
+    max-width:860px;
+    background:linear-gradient(165deg, rgba(24,31,45,.82), rgba(15,20,30,.9));
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px 20px;
+    box-shadow:0 16px 36px rgba(0,0,0,.32), inset 0 1px 0 rgba(244,239,228,.04);
+    overflow:hidden;
+  }
+  .motif-wrap svg{display:block;width:100%;height:auto}
+  .motif-caption{
+    margin:10px 0 0;
+    font-size:11.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--faint);
+    text-align:center;
+  }
+
+  /* Animated map arcs, pins & embers */
+  .arc-draw{stroke-dasharray:700;stroke-dashoffset:700}
+  .slide.active .arc-draw{
+    animation:arcReveal 1.6s cubic-bezier(.25,.8,.25,1) forwards;
+    animation-delay:var(--arc-delay, .25s);
+  }
+  @keyframes arcReveal{to{stroke-dashoffset:0}}
+  .pin-pulse{transform-box:fill-box;transform-origin:center;animation:pinPulse 2.8s ease-in-out infinite}
+  @keyframes pinPulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:.25;transform:scale(1.9)}}
+  .ember-dot{animation:emberRise var(--edur, 4s) ease-in-out infinite;animation-delay:var(--edelay, 0s)}
+  @keyframes emberRise{0%{opacity:0;transform:translateY(8px)}30%{opacity:.85}100%{opacity:0;transform:translateY(-28px)}}
+
+  /* Pills, Facts, Stats */
+  .places{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .place{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:linear-gradient(165deg, #1b2231, #141a26);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:8px 15px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--paper);
+  }
+  .place::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--acc, var(--gold));flex:none}
+  .chapterfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;max-width:860px}
+  .fact{
+    background:linear-gradient(165deg, #1a2130, #131924);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px 16px 14px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 12px 26px rgba(0,0,0,.28);
+  }
+  .fact::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg, var(--acc, var(--gold)), var(--gold-soft));
+  }
+  .fact b{
+    display:block;
+    font-family:var(--serif);
+    font-size:clamp(22px, 3vw, 31px);
+    font-weight:800;
+    color:var(--gold-soft);
+    line-height:1.1;
+  }
+  .fact span{display:block;color:var(--soft);font-size:13.5px;line-height:1.45;margin-top:6px}
+
+  .bigstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 28px}
+  .bigstat{
+    background:linear-gradient(165deg, #1b2333, #131924);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px 16px 14px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 14px 30px rgba(0,0,0,.3);
+  }
+  .bigstat::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:0;height:4px;
+    background:linear-gradient(90deg, var(--stat-acc, var(--gold)), var(--gold-soft));
+  }
+  .bigstat b{display:block;font-family:var(--serif);font-size:clamp(34px, 5vw, 54px);font-weight:800;line-height:1;color:var(--paper)}
+  .bigstat span{display:block;margin-top:8px;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
+
+  /* Opener Union & Pivot */
+  .opener-slide .inner{max-width:960px}
+  .pivot{margin:34px 0 0;padding-top:30px;text-align:center;position:relative}
+  .pivot::before{
+    content:"";
+    position:absolute;
+    top:0;left:50%;transform:translateX(-50%);
+    width:min(380px, 76%);height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .pivot::after{
+    content:"";
+    position:absolute;
+    top:-4px;left:50%;width:8px;height:8px;
+    transform:translateX(-50%) rotate(45deg);
+    background:var(--gold);
+  }
+  .pivot p{font-family:var(--serif);font-size:clamp(26px, 4.4vw, 40px);line-height:1.15;font-weight:800;margin:0;color:var(--paper)}
+
+  /* Lineage Rail */
+  .hasrail .inner{padding-left:216px}
+  .rail{position:absolute;left:0;top:4px;width:188px}
+  .rail::before{content:"";position:absolute;left:5px;top:34px;bottom:10px;width:2px;background:#2a3447}
+  .rail-title{font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 14px}
+  .rnode{position:relative;padding:0 0 12px 20px}
+  .rnode:last-child{padding-bottom:0}
+  .rnode::before{content:"";position:absolute;left:1px;top:5px;width:10px;height:10px;border-radius:50%;background:#39445c}
+  .rnode b{display:block;font-size:13px;line-height:1.25;color:var(--paper)}
+  .rnode span{display:block;font-size:11px;color:var(--faint);margin-top:1px}
+  .rnode.hot b{color:var(--gold-soft)}
+  .rnode.hot::before{
+    background:var(--acc, var(--gold));
+    width:12px;height:12px;left:0;top:4px;
+    box-shadow:0 0 0 4px rgba(201,164,92,.18);
+  }
+
+  /* Pull Quote */
+  blockquote.pull{
+    margin:26px 0 0;
+    font-family:var(--bodyserif);
+    font-style:italic;
+    font-size:clamp(20px, 3vw, 29px);
+    line-height:1.35;
+    max-width:780px;
+    position:relative;
+    padding-left:32px;
+    color:var(--paper);
+  }
+  blockquote.pull::before{
+    content:"\201C";
+    position:absolute;
+    left:-4px;top:-20px;
+    font-family:var(--serif);
+    font-size:68px;line-height:1;
+    color:var(--acc, var(--gold));
+    opacity:.8;
+  }
+  blockquote.pull footer{
+    font-family:var(--sans);
+    font-style:normal;
+    font-size:12px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--faint);
+    margin-top:10px;
+  }
+
+  /* Dedicated Parchment Poem Spotlight (Chapter 7) */
+  .poem-spotlight{
+    margin-top:26px;
+    background:linear-gradient(172deg, #f6f0df, #ebe0c4);
+    color:#211d13;
+    border-radius:10px;
+    padding:clamp(24px, 4vw, 38px) clamp(20px, 4.4vw, 42px);
+    box-shadow:0 24px 52px rgba(0,0,0,.46), inset 0 0 0 1px #d7c79b, inset 0 0 0 6px #f6f0df, inset 0 0 0 7px #c8b88a;
+    max-width:820px;
+  }
+  .poem-spot-head{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:8px;
+    border-bottom:1px solid #d1c194;
+    padding-bottom:12px;
+    margin-bottom:20px;
+  }
+  .poem-spot-head h3{font-family:var(--serif);font-size:clamp(24px, 3.2vw, 32px);font-weight:800;margin:0;color:#18140e}
+  .poem-spot-head span{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6d5a2b}
+  .poem-spot-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:20px}
+  .poem-spot-stanza{font-family:var(--bodyserif);font-size:15.5px;line-height:1.62;color:#262114;margin:0}
+  .poem-spot-num{
+    display:block;
+    font-family:var(--sans);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#7d6836;
+    margin-bottom:6px;
+  }
+  .poem-spot-actions{
+    margin-top:22px;
+    padding-top:16px;
+    border-top:1px solid #d1c194;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .poem-spot-cite{font-size:12.5px;color:#6b5c37}
+  .poem-modal-btn{
+    background:#1a1610;
+    color:#f6f0df;
+    border:1px solid #493e24;
+    border-radius:999px;
+    padding:11px 22px;
+    min-height:44px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:background .16s ease, transform .16s ease;
+  }
+  .poem-modal-btn:hover{background:#2d2518;transform:translateY(-1px)}
+
+  /* Family Unit Cards */
+  .unit{margin-top:26px}
+  .urow{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+  .uconn{width:2px;height:22px;background:#485672;margin:3px 0 3px 34px}
+  .uconn-branch{position:relative;height:26px;margin:3px 0;max-width:392px}
+  .uconn-branch svg{display:block;width:100%;height:100%}
+  .card{
+    background:linear-gradient(165deg, #1c2434, #141a26);
+    border:1px solid #46536d;
+    border-radius:12px;
+    padding:11px 13px 12px;
+    width:194px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 12px 24px rgba(0,0,0,.32), inset 0 1px 0 rgba(244,239,228,.05);
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg, var(--gold), transparent 72%);
+    opacity:.85;
+  }
+  .card .ahn{font-size:9.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;display:flex;justify-content:space-between;gap:6px}
+  .card .nm{font-family:var(--bodyserif);font-weight:600;font-size:16px;line-height:1.22;margin-top:4px;color:var(--paper);overflow-wrap:anywhere}
+  .card .rel{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--gold-soft);margin-top:3px;overflow-wrap:anywhere}
+  .card .dt{font-size:12.5px;color:var(--soft);line-height:1.34;margin-top:3px;overflow-wrap:anywhere}
+  .card.collateral{border-style:dashed;border-color:var(--gold);background:linear-gradient(165deg, #1d2637, #141b27)}
+  .card.root{background:linear-gradient(165deg, #faf5e8, #eae1c8);color:#14181f;border-color:var(--gold-soft)}
+  .card.root .nm{font-family:var(--serif);font-weight:800;color:#14181f}
+  .card.root .rel,.card.root .ahn{color:#7c6127}
+  .card.root .dt{color:#464c3f}
+
+  /* ============ FINALE: INTERACTIVE 10-GEN TREE ============ */
+  .finalehead h2{font-family:var(--serif);font-weight:800;font-size:clamp(34px, 5.8vw, 60px);line-height:1.02;margin:0}
+  .finalehead p:not(.kick){font-family:var(--bodyserif);color:var(--soft);font-size:17.5px;max-width:780px;line-height:1.55;margin:14px 0 0}
+  .tree-toolbar{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin:16px 0 10px;
+    background:rgba(21,27,39,.75);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:14px 16px;
+  }
+  .tree-filter-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+  .branch-pills{display:flex;flex-wrap:wrap;gap:7px}
+  .branch-pill{
+    background:transparent;
+    border:1px solid var(--border-strong);
+    color:var(--soft);
+    border-radius:999px;
+    padding:6px 14px;
+    min-height:34px;
+    font-size:12.5px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .16s ease;
+  }
+  .branch-pill:hover{border-color:var(--gold);color:var(--paper)}
+  .branch-pill.active{background:var(--gold);border-color:var(--gold);color:#0b0e14;font-weight:700}
+  .search-wrap{display:flex;align-items:center;gap:8px;position:relative}
+  .search-input{
+    background:#0e131d;
+    border:1px solid var(--border-strong);
+    color:var(--paper);
+    border-radius:999px;
+    padding:7px 32px 7px 14px;
+    min-height:36px;
+    width:220px;
+    font-size:13px;
+  }
+  .search-input::placeholder{color:var(--faint)}
+  .search-clear{
+    position:absolute;
+    right:6px;top:50%;transform:translateY(-50%);
+    background:transparent;border:none;color:var(--faint);
+    width:24px;height:24px;min-height:24px;border-radius:50%;
+    cursor:pointer;display:none;align-items:center;justify-content:center;font-size:14px;
+  }
+  .search-clear.show{display:inline-flex}
+  .search-count{font-size:11.5px;color:var(--gold-soft);white-space:nowrap}
+
+  .sprawlcontrols{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .sprawlcontrols button{
+    font-weight:700;
+    font-size:13px;
+    border-radius:999px;
+    padding:8px 16px;
+    min-height:38px;
+    cursor:pointer;
+    border:1px solid var(--border-strong);
+    background:transparent;
+    color:var(--paper);
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .sprawlcontrols button:not(:disabled):hover{border-color:var(--gold);transform:translateY(-1px)}
+  .sprawlcontrols button.primary{
+    background:linear-gradient(135deg, #faf6ec, var(--gold-soft));
+    color:#0b0e14;
+    border-color:var(--gold-soft);
+  }
+  .sprawlcontrols button.zoom-btn{min-width:38px;padding:8px 0;text-align:center;font-size:16px}
+  .sprawlcontrols button:disabled{opacity:.38;cursor:default}
+  .sprawlstatus{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-left:auto}
+  .treehint{font-size:12.5px;color:var(--faint);margin:6px 0 0}
+
+  .treestage{
+    margin-top:10px;
+    position:relative;
+    overflow:hidden;
+    height:min(70vh, 720px);
+    height:min(70dvh, 720px);
+    background:
+      radial-gradient(900px 460px at 50% -10%, rgba(201,164,92,.09), transparent 62%),
+      linear-gradient(180deg, #0f141e, #0a0e15);
+    border:1px solid #303b52;
+    border-radius:14px;
+    box-shadow:0 24px 50px rgba(0,0,0,.48), inset 0 1px 0 rgba(244,239,228,.05);
+    touch-action:none;
+    cursor:grab;
+    user-select:none;
+    -webkit-user-select:none;
+    overscroll-behavior:contain;
+  }
+  .treestage.dragging{cursor:grabbing}
+  .treesizer{position:relative;width:100%;height:100%}
+  .treescaler{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .62s cubic-bezier(.2,.8,.25,1)}
+  .treestage.noanim .treescaler{transition:none}
+  .treecanvas{position:relative}
+  .treecanvas svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+  .treecanvas svg path{
+    fill:none;
+    stroke:#657491;
+    stroke-width:2.4;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    opacity:0;
+    stroke-dasharray:1;
+    stroke-dashoffset:1;
+    transition:opacity .35s ease;
+  }
+  .treecanvas svg path.on{opacity:1;animation:linedraw .75s ease forwards}
+  .treecanvas svg path.done{opacity:1;animation:none;stroke-dashoffset:0}
+  .treecanvas svg path.dimmed{opacity:.14}
+  @keyframes linedraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+  .tcard{
+    position:absolute;
+    width:188px;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(14px) scale(.94);
+    pointer-events:none;
+    cursor:pointer;
+    transition:opacity .28s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .tcard.on{opacity:1;visibility:visible;transform:none;pointer-events:auto;animation:pop .5s cubic-bezier(.2,.8,.25,1) both}
+  .tcard.on:hover{border-color:var(--gold-soft);box-shadow:0 12px 28px rgba(201,164,92,.24)}
+  .tcard.dimmed{opacity:.2 !important}
+  .tcard.highlighted{
+    border-color:var(--gold-soft) !important;
+    box-shadow:0 0 0 3px rgba(229,204,149,.35), 0 14px 32px rgba(201,164,92,.35) !important;
+    z-index:5;
+  }
+  .tcard.selected-node{
+    border-color:#faf6ec !important;
+    box-shadow:0 0 0 3px rgba(244,239,228,.45), 0 14px 32px rgba(201,164,92,.4) !important;
+    z-index:6;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+  .genlabel{
+    position:absolute;
+    width:138px;
+    text-align:right;
+    font-size:10.5px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    font-weight:700;
+    line-height:1.35;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .45s ease;
+    pointer-events:none;
+  }
+  .genlabel.on{opacity:1;visibility:visible}
+  .sibcard{
+    background:linear-gradient(165deg, #1d2636, #141b27);
+    border:1.5px dashed #7a8699;
+    border-radius:12px;
+    padding:12px 14px;
+    width:188px;
+    text-align:center;
+    box-shadow:0 10px 22px rgba(0,0,0,.35);
+  }
+  .sibcard .nm{font-family:var(--bodyserif);font-weight:600;font-size:17px;color:var(--paper)}
+  .sibcard .rel{font-size:11px;font-weight:600;color:var(--gold-soft);margin-top:3px}
+  .sibcard.me{background:linear-gradient(165deg, #faf5e8, #eae1c8);color:#14181f;border:1.5px solid var(--gold-soft)}
+  .sibcard.me .nm{font-family:var(--serif);font-weight:800;color:#14181f}
+  .sibcard.me .rel{color:#7c6127}
+  .sibcard.me .dt{font-size:12px;color:#464c3f;margin-top:3px}
+
+  .closing{margin-top:46px;padding-top:38px;text-align:center;position:relative}
+  .closing::before{
+    content:"";
+    position:absolute;
+    top:0;left:50%;transform:translateX(-50%);
+    width:min(420px, 80%);height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .closing::after{
+    content:"";
+    position:absolute;
+    top:-4px;left:50%;width:8px;height:8px;
+    transform:translateX(-50%) rotate(45deg);
+    background:var(--gold);
+  }
+  .closing-big{font-family:var(--serif);font-size:clamp(26px, 4.5vw, 46px);font-weight:800;line-height:1.16;margin:0;text-wrap:balance}
+  .closing-sub{font-family:var(--bodyserif);color:var(--soft);font-size:clamp(15.5px, 2vw, 18px);line-height:1.6;max-width:740px;margin:18px auto 0}
+  footer.colophon{
+    margin-top:34px;
+    border-top:1px solid var(--border);
+    padding:16px 0 6px;
+    text-align:center;
+    color:var(--faint);
+    font-size:13px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+
+  /* ============ MODALS & DRAWERS ============ */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(5,7,11,.82);
+    z-index:50;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .26s ease, visibility .26s ease;
+  }
+  .overlay.open{opacity:1;visibility:visible;pointer-events:auto}
+
+  .modal-dialog{
+    position:fixed;
+    inset:0;
+    z-index:60;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .26s ease, visibility .26s ease;
+  }
+  .modal-dialog.open{opacity:1;visibility:visible;pointer-events:auto}
+  .poem-modal-sheet{
+    width:min(760px, 100%);
+    max-height:88vh;
+    max-height:88dvh;
+    overflow-y:auto;
+    background:linear-gradient(172deg, #f8f3e4, #ece2c5);
+    color:#211d13;
+    border-radius:10px;
+    padding:clamp(24px, 4.5vw, 48px) clamp(20px, 5vw, 54px) 34px;
+    box-shadow:0 32px 70px rgba(0,0,0,.65), inset 0 0 0 1px #d9cba3, inset 0 0 0 7px #f8f3e4, inset 0 0 0 8px #cbbd8f;
+    position:relative;
+  }
+  .modal-close-btn{
+    position:sticky;
+    top:0;
+    float:right;
+    z-index:4;
+    background:#1b1710;
+    color:#f8f3e4;
+    border:1px solid #4f4329;
+    border-radius:999px;
+    padding:6px 14px;
+    min-height:34px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    cursor:pointer;
+  }
+  .poem-title{font-family:var(--serif);font-weight:800;font-size:clamp(28px, 4.5vw, 40px);text-align:center;margin:8px 0 0;color:#191510}
+  .poem-byline{font-size:12.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;text-align:center;margin:10px 0 0;color:#6d5c2e}
+  .poem-epigraph{font-family:var(--bodyserif);font-style:italic;font-size:16.5px;line-height:1.5;text-align:center;max-width:500px;margin:14px auto 0;color:#4a4230}
+  .poem-rule{display:flex;align-items:center;gap:10px;max-width:300px;margin:20px auto 6px}
+  .poem-rule span{flex:1;height:1px;background:#b3a06c}
+  .poem-rule i{width:7px;height:7px;transform:rotate(45deg);background:#a8894a;flex:none}
+  .poem-body{font-family:var(--bodyserif);font-size:clamp(16px, 2.1vw, 18.5px);line-height:1.62;color:#262114;max-width:520px;margin:18px auto 0}
+  .poem-body .stanza{margin:0 0 1.3em}
+  .scenebreak{text-align:center;letter-spacing:.4em;color:#8a743f;margin:1.5em 0;font-size:15px}
+  .poem-source{font-size:12px;letter-spacing:.05em;text-align:center;color:#7a6a42;margin:26px 0 0;border-top:1px solid #d5c69c;padding-top:14px}
+
+  .drawer{
+    position:fixed;
+    top:0;right:0;bottom:0;
+    width:min(410px, 92vw);
+    z-index:65;
+    background:linear-gradient(180deg, #141a26, #0d111a);
+    border-left:1px solid var(--border-strong);
+    box-shadow:-24px 0 60px rgba(0,0,0,.6);
+    display:flex;
+    flex-direction:column;
+    transform:translateX(100%);
+    visibility:hidden;
+    transition:transform .3s cubic-bezier(.22,.82,.26,1), visibility .3s ease;
+  }
+  .drawer.open{transform:translateX(0);visibility:visible}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px;border-bottom:1px solid var(--border)}
+  .drawer-head h3{font-family:var(--serif);font-size:21px;font-weight:800;margin:0}
+  .drawer-close{
+    background:transparent;
+    border:1px solid var(--border-strong);
+    color:var(--paper);
+    border-radius:999px;
+    padding:5px 13px;
+    min-height:32px;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .drawer-close:hover{border-color:var(--gold)}
+  .drawer-body{flex:1;overflow-y:auto;padding:14px 18px 28px}
+
+  .chap-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .chap-item{
+    width:100%;
+    text-align:left;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 12px;
+    border-radius:10px;
+    border:1px solid transparent;
+    background:rgba(21,27,39,.5);
+    color:var(--paper);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .chap-item:hover{background:#1c2536;border-color:var(--border-strong)}
+  .chap-item.active{background:#202a3d;border-color:var(--gold)}
+  .chap-num{
+    width:26px;height:26px;border-radius:50%;
+    background:#10151f;border:1px solid var(--border-strong);
+    display:grid;place-items:center;
+    font-size:11px;font-weight:700;color:var(--gold-soft);flex:none;
+  }
+  .chap-item.active .chap-num{background:var(--gold);color:#0b0e14;border-color:var(--gold)}
+  .chap-meta b{display:block;font-size:13.5px;font-weight:700}
+  .chap-meta span{display:block;font-size:11px;color:var(--faint);margin-top:1px}
+
+  .insp-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    background:rgba(201,164,92,.12);
+    border:1px solid rgba(201,164,92,.35);
+    border-radius:999px;
+    padding:4px 12px;
+  }
+  .insp-name{font-family:var(--serif);font-size:28px;font-weight:800;line-height:1.15;margin:14px 0 4px}
+  .insp-rel{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 18px}
+  .insp-box{background:#101520;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+  .insp-row{margin-bottom:10px}
+  .insp-row:last-child{margin-bottom:0}
+  .insp-row label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+  .insp-row span{font-family:var(--bodyserif);font-size:15.5px;color:var(--paper)}
+  .insp-sec-title{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:18px 0 8px}
+  .insp-chips{display:flex;flex-direction:column;gap:7px}
+  .insp-chip{
+    width:100%;
+    text-align:left;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    background:#171f2e;
+    border:1px solid var(--border-strong);
+    color:var(--paper);
+    border-radius:10px;
+    padding:10px 13px;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .insp-chip:hover{border-color:var(--gold);background:#1f293c}
+  .insp-chip b{font-size:13.5px;display:block}
+  .insp-chip small{font-size:11px;color:var(--faint);display:block;margin-top:1px}
+  .insp-chapter-btn{
+    width:100%;
+    margin-top:18px;
+    padding:12px 18px;
+    min-height:44px;
+    border-radius:999px;
+    border:1px solid var(--gold-soft);
+    background:linear-gradient(135deg, #faf6ec, var(--gold-soft));
+    color:#0b0e14;
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+  }
+
+  /* Responsive */
+  @media (max-width:900px){
+    .bigstats{grid-template-columns:repeat(2,1fr)}
+    .chapterfacts{grid-template-columns:1fr}
+    .poem-spot-grid{grid-template-columns:1fr}
+  }
+  /* Interactive D3 Natural Earth Migration Map */
+  .atlas-card{
+    background:linear-gradient(180deg, rgba(16,22,34,.94), rgba(10,14,22,.98));
+    border:1px solid var(--border-strong);
+    border-radius:16px;
+    padding:14px 14px 12px;
+    margin:22px 0 18px;
+    box-shadow:0 18px 46px rgba(0,0,0,.42);
+  }
+  .atlas-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .atlas-title{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+  }
+  .atlas-tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .atlas-tab{
+    background:rgba(21,28,42,.85);
+    border:1px solid var(--border-strong);
+    color:var(--muted);
+    font-size:11.5px;
+    font-weight:600;
+    padding:5px 11px;
+    border-radius:999px;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:all .18s ease;
+  }
+  .atlas-tab:hover{border-color:var(--gold);color:var(--paper)}
+  .atlas-tab.active{
+    background:rgba(201,164,92,.18);
+    border-color:var(--gold);
+    color:var(--paper);
+  }
+  .atlas-stage{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 9;
+    min-height:240px;
+    border-radius:11px;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 52% 46%, #131e30 0%, #0b111c 74%, #080c14 100%);
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .atlas-stage svg{display:block;width:100%;height:100%}
+  .atlas-tooltip{
+    position:absolute;
+    pointer-events:none;
+    background:rgba(13,18,28,.96);
+    border:1px solid var(--gold);
+    color:var(--paper);
+    padding:7px 11px;
+    border-radius:8px;
+    font-size:12px;
+    line-height:1.35;
+    box-shadow:0 10px 24px rgba(0,0,0,.55);
+    opacity:0;
+    transform:translate(-50%, -115%);
+    transition:opacity .15s ease;
+    z-index:5;
+    max-width:220px;
+  }
+  .atlas-tooltip.show{opacity:1}
+  .atlas-tooltip b{display:block;color:var(--gold-soft);font-size:12.5px;margin-bottom:2px}
+  .atlas-legend{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 14px;
+    margin-top:10px;
+    font-size:11.5px;
+    color:var(--faint);
+  }
+  .atlas-leg-items{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .atlas-leg-item{display:inline-flex;align-items:center;gap:6px}
+  .atlas-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .atlas-status{font-size:11px;color:var(--faint)}
+  .minimap-card{
+    background:linear-gradient(180deg, rgba(16,22,34,.94), rgba(10,14,22,.98));
+    border:1px solid var(--border-strong);
+    border-radius:14px;
+    padding:10px 12px 9px;
+    margin:18px 0 18px;
+    box-shadow:0 14px 36px rgba(0,0,0,.38);
+    overflow:hidden;
+    max-width:100%;
+  }
+  .minimap-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:4px 10px;
+    margin-bottom:8px;
+    font-size:10.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    line-height:1.38;
+  }
+  .minimap-head b{color:var(--gold-soft);font-weight:700;min-width:0;overflow-wrap:break-word}
+  .minimap-head span{color:var(--faint);font-weight:600;min-width:0;overflow-wrap:break-word;white-space:normal}
+  .minimap-stage{
+    position:relative;
+    width:100%;
+    aspect-ratio:2.35 / 1;
+    min-height:178px;
+    border-radius:9px;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 50% 48%, #131e30 0%, #0b111c 76%, #080c14 100%);
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .minimap-stage svg{display:block;width:100%;height:100%}
+  @media (max-width:680px){
+    .minimap-stage{aspect-ratio:1.72 / 1;min-height:172px}
+    .minimap-head{flex-direction:column;align-items:flex-start;gap:2px;font-size:10px;letter-spacing:.11em}
+  }
+  .place.active-pill{
+    border-color:var(--gold) !important;
+    background:rgba(201,164,92,.2) !important;
+    color:var(--paper) !important;
+  }
+
+  @media (max-width:760px){
+    .deckmeta-left{display:none}
+    .deckmeta-right{width:100%;justify-content:space-between;gap:8px}
+    #slidelabel{font-size:10.5px;letter-spacing:.1em;text-align:left;flex:1 1 auto}
+    .chapters-btn{padding:5px 11px;font-size:10.5px}
+  }
+  @media (max-width:680px){
+    .deckmeta-sub{display:none}
+    .slide{padding:18px 16px 36px}
+    .decknav{gap:6px;padding:9px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .nav-btn{padding:8px 13px;font-size:12.5px;min-height:40px}
+    .nav-center{padding:6px 8px;font-size:11px;letter-spacing:.08em;white-space:nowrap}
+    .atlas-stage{aspect-ratio:4 / 3;min-height:230px}
+    .hasrail .inner{padding-left:0}
+    .rail{
+      position:static;
+      width:auto;
+      display:flex;
+      flex-wrap:wrap;
+      gap:4px 8px;
+      align-items:baseline;
+      margin-bottom:20px;
+      background:rgba(21,27,39,.82);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:10px 12px;
+    }
+    .rail::before{display:none}
+    .rail-title{width:100%;margin:0 0 4px}
+    .rnode{padding:0;display:flex;gap:5px;align-items:baseline}
+    .rnode::before{display:none}
+    .rnode:not(:last-child)::after{content:"›";color:var(--faint);font-weight:700}
+    .rnode b{font-size:12px}
+    .rnode span{font-size:10.5px;margin-top:0}
+    .unit .card{width:calc(50% - 6px)}
+    .search-input,.search-wrap{width:100%}
+    .sprawlstatus{margin-left:0;width:100%}
+    .treestage{height:64vh;height:64dvh}
+    .tcard,.sibcard{width:176px}
+    .drawer{
+      top:auto;left:0;right:0;bottom:0;
+      width:100%;
+      max-height:82vh;
+      max-height:82dvh;
+      border-left:none;
+      border-top:1px solid var(--border-strong);
+      border-radius:18px 18px 0 0;
+      transform:translateY(100%);
+    }
+    .drawer.open{transform:translateY(0)}
+    .prog-tip{display:none}
+  }
+  @media (max-width:380px){
+    .decknav{gap:4px;padding:8px 8px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .nav-btn{padding:8px 10px;font-size:12px}
+    .nav-center{padding:6px 4px;font-size:10px;letter-spacing:.05em}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .slide.anim-dir,.slide.anim-somber{transition:none}
+    .slide.active .inner > *{animation:none !important}
+    .surname-field span,.arc-draw,.pin-pulse,.ember-dot,.tcard.on,.treecanvas svg path.on{animation:none !important}
+    .arc-draw,.treecanvas svg path.on{stroke-dashoffset:0}
+    .treescaler{transition:none}
+  }
+  @media print{
+    .deckhead,.decknav,.tree-toolbar,.treehint,.drawer,.modal-dialog,.overlay{display:none !important}
+    body,.deck,.slides{overflow:visible;height:auto;background:#fff;color:#111}
+    .slide{position:static;visibility:visible;opacity:1;display:none}
+    .slide.finale{display:block}
+    .treestage{height:auto;border:none}
+    .treescaler{transform:none !important}
+    .tcard,.genlabel{opacity:1 !important;visibility:visible !important}
+    .treecanvas svg path{opacity:1 !important;stroke-dashoffset:0 !important}
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+<body>
+<div class="stage-bg" id="stageBg" aria-hidden="true"></div>
+
+<div class="deck" id="deck">
+  <header class="deckhead">
+    <div class="progress" id="progress" role="navigation" aria-label="Chapter progress"></div>
+    <div class="deckmeta">
+      <div class="deckmeta-left">
+        <b>The Adamses &amp; The Trembles</b>
+        <span class="deckmeta-sub">&nbsp;·&nbsp; 1756–2026 &nbsp;·&nbsp; Ireland · Quebec · England — Massachusetts &amp; Connecticut</span>
+      </div>
+      <div class="deckmeta-right">
+        <span id="slidelabel">Chapter 1 of 20</span>
+        <button type="button" class="chapters-btn" id="btnChapters" aria-haspopup="dialog" aria-controls="chaptersDrawer">Chapters ☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="slides" id="slides">
+
+    <!-- 1 · COVER -->
+    <section class="slide cover-slide" data-title="A Family Story" data-meta="1756–2026" data-acc="#c9a45c" data-wash-a="rgba(201,164,92,.16)" data-wash-b="rgba(79,168,160,.08)">
+      <div class="surname-field" aria-hidden="true" id="surnameField"></div>
+      <div class="inner">
+        <div class="cover-crest" aria-hidden="true">
+          <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="34" stroke="#c9a45c" stroke-opacity=".38" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="40" cy="40" r="24" stroke="#e5cc95" stroke-opacity=".55" stroke-width="1"/>
+            <path d="M40 6 L43.5 36.5 L74 40 L43.5 43.5 L40 74 L36.5 43.5 L6 40 L36.5 36.5 Z" fill="#c9a45c" fill-opacity=".22" stroke="#e5cc95" stroke-width="1.1"/>
+            <path d="M40 16 L41.8 38.2 L64 40 L41.8 41.8 L40 64 L38.2 41.8 L16 40 L38.2 38.2 Z" fill="#e5cc95" fill-opacity=".75"/>
+            <circle cx="40" cy="40" r="3" fill="#0a0d13" stroke="#e5cc95" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <p class="cover-span">1756 – 2026</p>
+        <h1 class="cover-title">The Adamses &amp; The Trembles<em>A Family Story</em></h1>
+        <div class="cover-rule" aria-hidden="true"><span></span><i></i><span></span></div>
+        <p class="cover-sub-line">Ten generations · Ireland, Quebec &amp; England to New England</p>
+        <button type="button" class="begin-btn" id="btnBegin">Begin the story →</button>
+      </div>
+    </section>
+
+    <!-- 2 · OPENER — HOW JERRY MET MAGGIE -->
+    <section class="slide opener-slide" data-title="How Jerry Met Maggie" data-meta="Springfield, MA" data-acc="#c9a45c" data-wash-a="rgba(201,164,92,.15)" data-wash-b="rgba(168,130,184,.08)">
+      <div class="inner">
+        <p class="kick"><span class="no">Chapter 02 ·</span> Springfield, Massachusetts</p>
+        <h2 class="display">Jerry Adams<br/>&amp; Maggie Tremble.</h2>
+        <p class="lede">Every sprawling family tree narrows, in the end, to one ordinary room and one introduction. Both <b>Jerry Adams</b> and <b>Maggie Tremble</b> were from <b>Springfield, Massachusetts</b>. Jerry&rsquo;s sister <b>Molly Adams</b> was Maggie&rsquo;s friend, and Molly introduced them. They fell in love, married, and raised five children in Springfield — <b>Kate, Shane, Ben, Thomas, and Veronica</b>.</p>
+
+        <div class="motif-wrap" aria-label="How Jerry Adams and Maggie Tremble met through Molly Adams, and their five children">
+          <svg viewBox="0 0 820 260" fill="none">
+            <line x1="210" y1="68" x2="325" y2="68" stroke="#c9a45c" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <line x1="495" y1="68" x2="610" y2="68" stroke="#c9a45c" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <path d="M130 104 V142 H690 V104" stroke="#46546e" stroke-width="1.6"/>
+            <line x1="410" y1="142" x2="410" y2="176" stroke="#c9a45c" stroke-width="1.8"/>
+            <line x1="90" y1="176" x2="730" y2="176" stroke="#46546e" stroke-width="1.6"/>
+            <line x1="90" y1="176" x2="90" y2="196" stroke="#46546e" stroke-width="1.5"/>
+            <line x1="250" y1="176" x2="250" y2="196" stroke="#46546e" stroke-width="1.5"/>
+            <line x1="410" y1="176" x2="410" y2="196" stroke="#c9a45c" stroke-width="1.8"/>
+            <line x1="570" y1="176" x2="570" y2="196" stroke="#46546e" stroke-width="1.5"/>
+            <line x1="730" y1="176" x2="730" y2="196" stroke="#46546e" stroke-width="1.5"/>
+
+            <text x="267" y="58" text-anchor="middle" fill="#8d95a6" font-size="10.5" font-weight="700" letter-spacing="1.6">SISTER</text>
+            <text x="553" y="58" text-anchor="middle" fill="#8d95a6" font-size="10.5" font-weight="700" letter-spacing="1.6">FRIEND</text>
+            <polygon points="410,136 416,142 410,148 404,142" fill="#c9a45c"/>
+
+            <rect x="44" y="34" width="166" height="70" rx="10" fill="#171f2e" stroke="#4b5a75" stroke-width="1.4"/>
+            <text x="127" y="64" text-anchor="middle" fill="#f4efe4" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">Jerry Adams</text>
+            <text x="127" y="86" text-anchor="middle" fill="#8d95a6" font-size="11.5">Springfield, MA</text>
+
+            <rect x="325" y="28" width="170" height="80" rx="10" fill="#f4efe4" stroke="#e5cc95" stroke-width="1.6"/>
+            <text x="410" y="59" text-anchor="middle" fill="#14181f" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="800">Molly Adams</text>
+            <text x="410" y="79" text-anchor="middle" fill="#5b4d2a" font-size="11.5" font-weight="600">Introduced them</text>
+            <text x="410" y="95" text-anchor="middle" fill="#736544" font-size="10.5">Jerry’s sister · Maggie’s friend</text>
+
+            <rect x="610" y="34" width="166" height="70" rx="10" fill="#171f2e" stroke="#4b5a75" stroke-width="1.4"/>
+            <text x="693" y="64" text-anchor="middle" fill="#f4efe4" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">Maggie Tremble</text>
+            <text x="693" y="86" text-anchor="middle" fill="#8d95a6" font-size="11.5">Springfield, MA</text>
+
+            <g font-family="Source Serif 4, Georgia, serif" font-size="15.5" font-weight="600">
+              <rect x="26" y="196" width="128" height="44" rx="22" fill="#151c29" stroke="#39465f"/>
+              <text x="90" y="223" text-anchor="middle" fill="#f4efe4">Kate</text>
+              <rect x="186" y="196" width="128" height="44" rx="22" fill="#151c29" stroke="#39465f"/>
+              <text x="250" y="223" text-anchor="middle" fill="#f4efe4">Ben</text>
+              <rect x="342" y="194" width="136" height="48" rx="24" fill="#232c3f" stroke="#e5cc95" stroke-width="1.5"/>
+              <text x="410" y="223" text-anchor="middle" fill="#e5cc95" font-weight="700">Shane</text>
+              <rect x="506" y="196" width="128" height="44" rx="22" fill="#151c29" stroke="#39465f"/>
+              <text x="570" y="223" text-anchor="middle" fill="#f4efe4">Thomas</text>
+              <rect x="666" y="196" width="128" height="44" rx="22" fill="#151c29" stroke="#39465f"/>
+              <text x="730" y="223" text-anchor="middle" fill="#f4efe4">Veronica</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="pivot">
+          <p>But that&rsquo;s not where<br/>the story really begins.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · THE CONVERGENCE -->
+    <section class="slide" data-title="The Convergence" data-meta="North Atlantic → New England" data-acc="#4fa8a0" data-wash-a="rgba(79,168,160,.16)" data-wash-b="rgba(201,164,92,.09)">
+      <div class="inner">
+        <p class="kick"><span class="no">Chapter 03 ·</span> The Convergence</p>
+        <h2 class="display">Three worlds,<br/><em>one landing.</em></h2>
+        <p class="lede">Before Jerry and Maggie ever met in Springfield, lines from <b>seven Irish counties</b>, <b>northern England</b>, and <b>old Quebec</b> spent more than a century crossing an ocean and a border toward the mill towns and river valleys of <b>Massachusetts and Connecticut</b>. Each family left in its own hard year, carrying a trade in its hands and children in tow.</p>
+
+        <div class="atlas-card" aria-label="Interactive North Atlantic and New England migration map rendered with Natural Earth cartography">
+          <div class="atlas-head">
+            <span class="atlas-title">Migration Atlas · 1830–1906</span>
+            <div class="atlas-tabs" role="tablist" aria-label="Map view">
+              <button type="button" class="atlas-tab active" data-atlas-view="atlantic" role="tab" aria-selected="true">North Atlantic</button>
+              <button type="button" class="atlas-tab" data-atlas-view="europe" role="tab" aria-selected="false">Ireland &amp; Britain</button>
+              <button type="button" class="atlas-tab" data-atlas-view="america" role="tab" aria-selected="false">Quebec &amp; New England</button>
+            </div>
+          </div>
+          <div class="atlas-stage" id="atlasStage">
+            <svg id="atlasSvg" viewBox="0 0 920 518" preserveAspectRatio="xMidYMid meet" role="img" aria-label="North Atlantic migration routes from Ireland, England, and Quebec to Massachusetts and Connecticut"></svg>
+            <div class="atlas-tooltip" id="atlasTooltip"></div>
+          </div>
+          <div class="atlas-legend">
+            <div class="atlas-leg-items">
+              <span class="atlas-leg-item"><span class="atlas-dot" style="background:#4fa8a0"></span>Ireland (7 counties)</span>
+              <span class="atlas-leg-item"><span class="atlas-dot" style="background:#a882b8"></span>England (Yorkshire &amp; Lancashire)</span>
+              <span class="atlas-leg-item"><span class="atlas-dot" style="background:#c97278"></span>Old Quebec (Maskinongé)</span>
+              <span class="atlas-leg-item"><span class="atlas-dot" style="background:#e5cc95"></span>New England landings</span>
+            </div>
+            <span class="atlas-status" id="atlasStatus">Tap a view or pin to inspect routes</span>
+          </div>
+        </div>
+
+        <div class="places" aria-label="Ancestral counties and regions">
+          <span class="place">Co. Limerick</span>
+          <span class="place">Co. Tipperary</span>
+          <span class="place">Co. Clare</span>
+          <span class="place">Co. Sligo</span>
+          <span class="place">Co. Cork</span>
+          <span class="place">Co. Kildare</span>
+          <span class="place">Co. Antrim</span>
+          <span class="place">Yorkshire</span>
+          <span class="place">Lancashire</span>
+          <span class="place">Maskinongé, Quebec</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · CONTEXT — THE GREAT FAMINE (SOMBER) -->
+    <section class="slide" data-tone="somber" data-title="The Great Famine" data-meta="Ireland, 1845–1852" data-acc="#7d8ea3" data-wash-a="rgba(125,142,163,.12)" data-wash-b="rgba(30,38,52,.2)">
+      <div class="inner">
+        <p class="kick"><span class="no">Chapter 04 ·</span> Context · Ireland, 1845–1852</p>
+        <h2 class="display">The hunger<br/>that emptied<br/>Ireland.</h2>
+        <p class="lede">It started underground. In <b>1845</b> a blight struck Ireland&rsquo;s potato crop — the one food millions of poor families lived on — and it came back <b>year after year</b>. You would dig expecting a harvest and lift black, rotting pulp. The smell of it hung over the fields. A country that grew plenty of other food watched its own people starve, because the poorest had nothing else to eat and no money to buy anything else.</p>
+
+        <div class="motif-wrap" aria-label="Timeline of the Great Famine from 1845 to 1852 highlighting Black '47">
+          <svg viewBox="0 0 820 118" fill="none">
+            <line x1="60" y1="54" x2="760" y2="54" stroke="#394459" stroke-width="2"/>
+            <line x1="60" y1="54" x2="360" y2="54" stroke="#7d8ea3" stroke-width="3"/>
+            <circle cx="80" cy="54" r="6" fill="#7d8ea3"/>
+            <text x="80" y="34" text-anchor="middle" fill="#f4efe4" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">1845</text>
+            <text x="80" y="80" text-anchor="middle" fill="#8d95a6" font-size="11.5" font-weight="600" letter-spacing="1.2">BLIGHT ARRIVES</text>
+            <circle cx="360" cy="54" r="10" fill="#0a0d13" stroke="#f4efe4" stroke-width="2.4"/>
+            <circle cx="360" cy="54" r="4" fill="#f4efe4"/>
+            <text x="360" y="30" text-anchor="middle" fill="#f4efe4" font-family="Playfair Display, Georgia, serif" font-size="22" font-weight="800">1847 · Black &rsquo;47</text>
+            <text x="360" y="82" text-anchor="middle" fill="#c2c7d1" font-size="12" font-weight="600">Worst year of hunger · Richard O&rsquo;Hara crosses</text>
+            <circle cx="702" cy="54" r="6" fill="#59667d"/>
+            <text x="702" y="34" text-anchor="middle" fill="#c2c7d1" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">1852</text>
+            <text x="702" y="80" text-anchor="middle" fill="#8d95a6" font-size="11.5" font-weight="600" letter-spacing="1.2">1M+ DEAD · 1M+ EMIGRATED</text>
+          </svg>
+        </div>
+
+        <p class="lede">By the time the <b>Great Famine</b> eased in the early 1850s, <b>roughly a million people had died</b> — in cottages, on roadsides, in workhouse wards — and <b>well over a million more had emigrated</b>, crowding onto ships for America, Canada and England with whatever they could carry. The worst year of all was <b>1847: &ldquo;Black &rsquo;47.&rdquo;</b></p>
+        <p class="lede small">Leaving did not mean you were safe. The emigrant ships were packed so tight, and typhus moved so fast through the lower decks, that they earned a name no one had to explain: <b>coffin ships</b>. Families boarded together in Queenstown or Liverpool. Not all of them walked off together in America.</p>
+        <p class="lede small">Back home, if you could not pay the rent, you were <b>evicted</b> — put out on the road with your children beside you, and sometimes the roof timbers pulled down behind you so you could not slip back in at night. And for the starving with nowhere else to turn, the last resort was the <b>workhouse</b> — a bed and a meal, in return for hard labour, behind a door everyone hoped never to need. Once you see the hunger behind them, you understand why so many of these families never stopped moving until they found solid ground.</p>
+      </div>
+    </section>
+
+    <!-- 5 · THE FAMINE CROSSING -->
+    <section class="slide hasrail" data-title="The Famine Crossing" data-meta="1847 · Greenfield, MA" data-acc="#4fa8a0" data-wash-a="rgba(79,168,160,.15)" data-wash-b="rgba(125,142,163,.10)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Jerry Adams</b><span>your dad</span></div>
+          <div class="rnode"><b>Helene O&rsquo;Hara</b><span>your grandma</span></div>
+          <div class="rnode"><b>Philip O&rsquo;Hara Sr.</b><span>your great-grandpa</span></div>
+          <div class="rnode"><b>James Henry O&rsquo;Hara Sr.</b><span>your great-great-grandpa</span></div>
+          <div class="rnode"><b>Richard Stephen O&rsquo;Hara</b><span>your 3× great-grandpa</span></div>
+          <div class="rnode hot"><b>Richard O&rsquo;Hara Sr.</b><span>your 4× great-grandpa</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 05 ·</span> The O&rsquo;Hara &amp; Bulman line</p>
+        <h2 class="display">The Famine<br/>crossing.</h2>
+        <p class="lede">He left in the worst of it. Your <b>4× great-grandfather Richard O&rsquo;Hara</b> crossed in <b>1847</b> — Black &rsquo;47, when the roads were full of people with nowhere to go — and by 1848 he had reached <b>Greenfield, Massachusetts</b> and started over. His son <b>Richard Stephen</b> followed, aged seven: a small boy on an emigrant ship, who grew up to put on a Union uniform in the American Civil War and then run a store in Greenfield. He had arrived with nothing and built a life a town could see.</p>
+        <p class="lede small">A generation later, <b>Ellen Bulman</b> of <b>Glanworth, Co. Cork</b>, widowed in Ireland, made the same crossing with her children in tow and died at Greenfield in 1870, soon after landing. Her daughter <b>Ellen</b> stayed, and in <b>1867</b> she married Richard&rsquo;s son there — two Famine crossings ending, improbably, in the same small Massachusetts town, in the same family.</p>
+
+        <div class="minimap-card" data-minimap="famine">
+          <div class="minimap-head"><b>Atlantic Crossing</b><span>1847–1867 · Cork → Greenfield, MA</span></div>
+          <div class="minimap-stage"><svg viewBox="0 0 760 324" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cartographic map of the 1847 Famine crossing from Glanworth, Co. Cork to Greenfield, Massachusetts"></svg></div>
+        </div>
+
+        <div class="chapterfacts">
+          <div class="fact"><b>1847</b><span>Richard O&rsquo;Hara crosses in the Famine&rsquo;s worst year</span></div>
+          <div class="fact"><b>1848</b><span>the O&rsquo;Haras settle at Greenfield, Massachusetts</span></div>
+          <div class="fact"><b>1867</b><span>Ellen Bulman marries Richard Stephen O&rsquo;Hara at Greenfield</span></div>
+        </div>
+        <div class="unit" data-unit="80+81>40"></div>
+      </div>
+    </section>
+
+    <!-- 6 · THE WEAVER OF BARNSLEY — MICHAEL SEGRAVE (SOMBER) -->
+    <section class="slide hasrail" data-tone="somber" data-title="The Weaver of Barnsley" data-meta="Michael Segrave · Yorkshire, England" data-acc="#a882b8" data-wash-a="rgba(168,130,184,.12)" data-wash-b="rgba(125,142,163,.09)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Jerry Adams</b><span>your dad</span></div>
+          <div class="rnode"><b>Helene O&rsquo;Hara</b><span>your grandma</span></div>
+          <div class="rnode"><b>Helene Monahan</b><span>your great-grandma</span></div>
+          <div class="rnode"><b>Eliza Seagrave</b><span>your great-great-grandma</span></div>
+          <div class="rnode hot"><b>Michael Segrave</b><span>your 3× great-grandpa</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 06 ·</span> The Segrave line</p>
+        <h2 class="display">The weaver<br/>was a poet.</h2>
+        <p class="lede">He left Ireland at seventeen with a trade in his hands and very little else. Your <b>3× great-grandfather Michael Segrave</b> was born in <b>Drogheda, Ireland, in 1823</b> and crossed the Irish Sea to <b>Yorkshire, in northern England</b>, to earn his living at a loom. He settled at <b>46 New Street, Barnsley</b>, as a hand-loom linen weaver — working at home, shuttle by shuttle, in a trade the factories were already killing around him. The loom paid less every year. He kept weaving anyway.</p>
+
+        <div class="minimap-card" data-minimap="barnsley">
+          <div class="minimap-head"><b>Across the Irish Sea</b><span>Drogheda, Ireland → Barnsley &amp; Wigan, England</span></div>
+          <div class="minimap-stage"><svg viewBox="0 0 760 324" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cartographic map showing Drogheda in Ireland, Barnsley in Yorkshire, and Wigan in Lancashire"></svg></div>
+        </div>
+
+        <p class="lede">At night, he wrote. Though he had moved to England for work, his heart never left Ireland. Michael was a <b>Chartist</b> — part of the working-class movement that campaigned, at real personal risk, for the vote for ordinary men — and from his weaver&rsquo;s cottage in England he sent poetry back across the sea to <i>The Irishman</i> and the <i>Irish People</i>, Irish nationalist newspapers campaigning for Ireland to govern itself. In 1865, anthologist <b>Ralph Varian</b> preserved Michael&rsquo;s best-known poem in <i>Street Ballads, Popular Poetry, and Household Songs of Ireland</i>, printing a footnote beneath his name:</p>
+        <blockquote class="pull">&ldquo;A working man, a weaver by trade, an Irishman, residing in Barnsley, Yorkshire.&rdquo;<footer>Ralph Varian&rsquo;s anthology (1865), footnote to &ldquo;The Eviction&rdquo;</footer></blockquote>
+
+        <div class="archival-note">
+          <b>Two Ralphs:</b> Michael&rsquo;s son <b>Ralph Varian Segrave</b> was born at Barnsley in late 1861 — Eliza&rsquo;s brother and your 2× great-granduncle, who died in 1866 aged four. That Michael gave his son the editor&rsquo;s full name tells you how closely the weaver and the anthologist knew each other. Michael died at Wigan in 1875 and lies in Wigan Cemetery beside his wife <b>Mary (Divine) Segrave</b>, who died the following year. His daughter <b>Eliza</b> crossed the Atlantic to Massachusetts, where the family name became <b>Seagrave</b>.
+        </div>
+
+        <div class="unit" data-unit="46+47>23"></div>
+      </div>
+    </section>
+
+    <!-- 7 · THE EVICTION (1865) — DEDICATED POEM SPOTLIGHT (SOMBER) -->
+    <section class="slide" data-tone="somber" data-title="“The Eviction” (1865)" data-meta="Michael Segrave’s Voice" data-acc="#c9a45c" data-wash-a="rgba(201,164,92,.10)" data-wash-b="rgba(168,130,184,.08)">
+      <div class="inner" style="max-width:860px">
+        <p class="kick"><span class="no">Chapter 07 ·</span> Michael Segrave&rsquo;s Poem</p>
+        <h2 class="display">&ldquo;The Eviction.&rdquo;</h2>
+        <p class="lede">Read it slowly. Michael Segrave did not write about Ireland in abstractions. His poem puts you inside a dark cottage, on a bed of straw, with an eighty-year-old woman dying of famine fever and a granddaughter who has stayed awake all night to watch over her. Then the door breaks open. What follows — the crowbar, the torch, the flight across the hills — is the Famine as Segrave&rsquo;s neighbours lived it, written by an Irishman living in England, weaving linen by day in Barnsley and unable to stop thinking about home.</p>
+
+        <div class="poem-spotlight" aria-label="Selected stanzas from The Eviction by Michael Segrave">
+          <div class="poem-spot-head">
+            <h3>The Eviction</h3>
+            <span>Michael Segrave · Three Stanzas (1865)</span>
+          </div>
+          <div class="poem-spot-grid">
+            <p class="poem-spot-stanza">
+              <span class="poem-spot-num">Stanza I</span>
+              A wretched quilt, and bed of straw —<br/>
+              A shrunken Frame, and hoary hair;<br/>
+              Full eighty winters&rsquo; snows she saw,<br/>
+              Now famine&rsquo;s fever laid her there;
+            </p>
+            <p class="poem-spot-stanza">
+              <span class="poem-spot-num">Stanza V</span>
+              A band of ruffians burst the door,<br/>
+              With huge crowbar, and torch in hand,<br/>
+              Sent by their ruthless lord to clear<br/>
+              The rightful owners off the land,
+            </p>
+            <p class="poem-spot-stanza">
+              <span class="poem-spot-num">Stanza VIII</span>
+              But &ldquo;fire the thatch, the birds will fly!&rdquo;<br/>
+              That landlord&rsquo;s cry, — she hears no more;<br/>
+              The light has fled her once bright eye,<br/>
+              And she sinks senseless on the floor.
+            </p>
+          </div>
+          <div class="poem-spot-actions">
+            <span class="poem-spot-cite">Ralph Varian, <i>Street Ballads, Popular Poetry, and Household Songs of Ireland</i> (1865), pp. 109–111.</span>
+            <button type="button" class="poem-modal-btn" id="btnOpenPoem" aria-haspopup="dialog" aria-controls="poemModal">Read the full 1865 poem (all 16 stanzas) →</button>
+          </div>
+        </div>
+
+        <p class="lede small">He left no property to speak of. He left sixteen stanzas in print, and a footnote that still tells you who he was.</p>
+      </div>
+    </section>
+
+    <!-- 8 · FROM WIGAN TO MASSACHUSETTS -->
+    <section class="slide hasrail" data-title="From Wigan to Massachusetts" data-meta="Lancashire → Massachusetts" data-acc="#a882b8" data-wash-a="rgba(168,130,184,.14)" data-wash-b="rgba(79,168,160,.08)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Jerry Adams</b><span>your dad</span></div>
+          <div class="rnode"><b>Helene O&rsquo;Hara</b><span>your grandma</span></div>
+          <div class="rnode hot"><b>Helene Monahan</b><span>your great-grandma</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 08 ·</span> The Monahan &amp; Seagrave lines</p>
+        <h2 class="display">From Wigan<br/>to Massachusetts.</h2>
+        <p class="lede">Out of northern England&rsquo;s working towns came two Irish families who would unite on the other side of the ocean. In <b>Scholes, Wigan</b>, coal miner <b>Edward Monaghan</b> — your 3× great-grandfather — lived at <b>25 Lime Street</b>, working the pits in a town built on coal dust and burying his two-year-old son Patrick there in 1861 before later settling in <b>Buckland and Shelburne Falls, Massachusetts</b>.</p>
+        <p class="lede small">From the same Lancashire mill belt came the <b>Segraves</b>, a family of linen weavers, where Michael and Mary died in 1875 and 1876. Their children crossed the Atlantic separately: Edward&rsquo;s son <b>Edward Joseph Monahan</b> (born in Wigan in December 1860) and Michael&rsquo;s daughter <b>Eliza Seagrave</b> (born in Barnsley in 1865) met and married in <b>Massachusetts</b>, carrying both families forward into Greenfield.</p>
+
+        <div class="minimap-card" data-minimap="wigan">
+          <div class="minimap-head"><b>Northern England to Western MA</b><span>Wigan &amp; Barnsley → Massachusetts</span></div>
+          <div class="minimap-stage"><svg viewBox="0 0 760 324" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cartographic map tracing Edward Joseph Monahan from Wigan and Eliza Seagrave from Barnsley to western Massachusetts"></svg></div>
+        </div>
+
+        <div class="unit" data-unit="44+45>22"></div>
+      </div>
+    </section>
+
+    <!-- 9 · THE FORGE AT SKEHANAGH -->
+    <section class="slide hasrail" data-title="The Forge at Skehanagh" data-meta="Co. Limerick · Three Generations" data-acc="#cf7a4a" data-wash-a="rgba(207,122,74,.17)" data-wash-b="rgba(201,164,92,.09)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Jerry Adams</b><span>your dad</span></div>
+          <div class="rnode"><b>Gerald Adams</b><span>your grandpa</span></div>
+          <div class="rnode"><b>Michael John Adams</b><span>your great-grandpa</span></div>
+          <div class="rnode"><b>Michael Adams Sr.</b><span>your great-great-grandpa</span></div>
+          <div class="rnode hot"><b>Michael Adams</b><span>your 3× great-grandpa</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 09 ·</span> The Adams line</p>
+        <h2 class="display">The blacksmiths<br/>of Skehanagh.</h2>
+        <p class="lede">At <b>Skehanagh, Co. Limerick</b>, the Adams name meant a forge fire lit before the fields were awake. Horses to shoe. Ploughshares to mend. Gates that had to hold. Three generations of them did that work. Your <b>3× great-grandfather Michael Adams</b> stood at the anvil there until 1875. His son <b>Michael</b>, your great-great-grandfather, took up the hammer after him — same townland, same trade, same soot in his lungs.</p>
+
+        <div class="minimap-card" data-minimap="skehanagh">
+          <div class="minimap-head"><b>West Limerick</b><span>Skehanagh, Cahermoyle &amp; Ardagh, Co. Limerick</span></div>
+          <div class="minimap-stage"><svg viewBox="0 0 760 324" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cartographic map of Ireland pinpointing Skehanagh, Cahermoyle, and Ardagh in County Limerick"></svg></div>
+        </div>
+
+        <p class="lede small">His was not the only Adams forge in those few fields. <b>Thomas Adams</b>, a blacksmith at Skehanagh, kept a second one. He was your first cousin four times removed: his father <b>Jeremiah Adams</b> — himself a blacksmith at Skehanagh and <b>Cahermoyle</b>, and brother to your 3× great-grandfather, the elder Michael — had carried that house&rsquo;s forge before him.</p>
+        <p class="lede small">Thomas&rsquo;s wife <b>Winifred (McAuliffe) Adams</b> — your cousin by marriage — married him at the chapel in Ardagh in 1870. She outlived Thomas by twenty-three years, was still at Skehanagh in 1911 with her daughter Ellen in the house, and died there in 1924, aged 86, her death reported by her son Jeremiah, the last blacksmith in that house.</p>
+        <div class="chapterfacts">
+          <div class="fact"><b>3</b><span>generations of blacksmiths in one small Limerick townland</span></div>
+          <div class="fact"><b>1870</b><span>Thomas Adams &amp; Winifred McAuliffe marry at Ardagh chapel</span></div>
+          <div class="fact"><b>1924</b><span>Winifred dies at Skehanagh, aged 86, reported by her son Jeremiah</span></div>
+        </div>
+        <div class="unit" data-unit="32>16"></div>
+      </div>
+    </section>
+
+    <!-- 10 · THE BOY WHO LEFT THE FORGE — MICHAEL JOHN ADAMS -->
+    <section class="slide hasrail" data-title="The Boy Who Left the Forge" data-meta="Michael John Adams · 1906" data-acc="#cf7a4a" data-wash-a="rgba(207,122,74,.15)" data-wash-b="rgba(79,168,160,.10)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Jerry Adams</b><span>your dad</span></div>
+          <div class="rnode"><b>Gerald Adams</b><span>your grandpa</span></div>
+          <div class="rnode hot"><b>Michael John Adams</b><span>your great-grandpa</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 10 ·</span> The Adams line</p>
+        <h2 class="display">Twenty-one<br/>on the <em>Baltic.</em></h2>
+        <p class="lede">One Adams son did not stay for the forge. Your great-grandfather <b>Michael John Adams</b> was born at <b>Cahermoyle, Co. Limerick</b> in October 1885. He lost his father at age one, and his mother at eleven. By twenty-one, he had the blacksmith&rsquo;s trade in his hands and no forge waiting for him.</p>
+        <p class="lede small">In <b>October 1906</b>, he sailed for America aboard the <i>Baltic</i>. He did not arrive completely alone in the New World: by 1917, his sister <b>Catherine</b> was married and living at <b>1342 Clinton Avenue in the Bronx</b>. Two years later, in <b>1919</b>, in <b>Litchfield County, Connecticut</b>, Michael John took his American citizenship. He had crossed an ocean to start again, and he did — raising his family in Torrington, a long way from Limerick.</p>
+
+        <div class="minimap-card" data-minimap="baltic">
+          <div class="minimap-head"><b>SS Baltic Crossing</b><span>Oct 1906 · Co. Limerick → Torrington, CT</span></div>
+          <div class="minimap-stage"><svg viewBox="0 0 760 324" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cartographic map of Michael John Adams sailing from Co. Limerick to New York and Torrington, Connecticut"></svg></div>
+        </div>
+
+        <div class="chapterfacts">
+          <div class="fact"><b>1906</b><span>Michael John Adams, aged 21, sails on the <i>Baltic</i></span></div>
+          <div class="fact"><b>The Bronx</b><span>sister Catherine at 1342 Clinton Avenue in 1917</span></div>
+          <div class="fact"><b>1919</b><span>takes U.S. citizenship in Litchfield County, Connecticut</span></div>
+        </div>
+        <div class="unit" data-unit="16+17>8"></div>
+      </div>
+    </section>
+
+    <!-- 11 · THE WORKHOUSE — MARY O'HARA ADAMS (SOMBER) -->
+    <section class="slide hasrail" data-tone="somber" data-title="The Workhouse" data-meta="Mary O’Hara Adams · 1897" data-acc="#7d8ea3" data-wash-a="rgba(125,142,163,.12)" data-wash-b="rgba(22,28,40,.22)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Jerry Adams</b><span>your dad</span></div>
+          <div class="rnode"><b>Gerald Adams</b><span>your grandpa</span></div>
+          <div class="rnode"><b>Michael John Adams</b><span>your great-grandpa</span></div>
+          <div class="rnode hot"><b>Mary O&rsquo;Hara Adams</b><span>your great-great-grandma</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 11 ·</span> The O&rsquo;Hara line</p>
+        <h2 class="display">Widow of<br/>a blacksmith.</h2>
+        <p class="lede">She was 33 when the forge went quiet. Your great-great-grandmother <b>Mary (O&rsquo;Hara) Adams</b> was widowed in October 1887, when her husband Michael, the Skehanagh blacksmith, died and left her with two small children to raise in a house built around his trade. For ten years she kept Catherine and Michael John fed and together on her own. No husband. No forge income. Just the work of holding a family in place.</p>
+
+        <div class="motif-wrap" aria-label="Archival death register entry for Mary O'Hara Adams, Rathkeale, 31 March 1897" style="background:#10141c;border-color:#343e52">
+          <svg viewBox="0 0 760 118" fill="none">
+            <rect x="20" y="12" width="720" height="94" rx="4" fill="#141924" stroke="#424e66" stroke-width="1.2"/>
+            <line x1="20" y1="40" x2="740" y2="40" stroke="#2c3548" stroke-width="1"/>
+            <line x1="210" y1="12" x2="210" y2="106" stroke="#2c3548" stroke-width="1"/>
+            <line x1="485" y1="12" x2="485" y2="106" stroke="#2c3548" stroke-width="1"/>
+            <text x="115" y="30" text-anchor="middle" fill="#7d8ea3" font-size="10" font-weight="700" letter-spacing="1.6">DATE &amp; PLACE</text>
+            <text x="347" y="30" text-anchor="middle" fill="#7d8ea3" font-size="10" font-weight="700" letter-spacing="1.6">RANK OR PROFESSION</text>
+            <text x="612" y="30" text-anchor="middle" fill="#7d8ea3" font-size="10" font-weight="700" letter-spacing="1.6">CAUSE OF DEATH</text>
+            <text x="115" y="74" text-anchor="middle" fill="#c2c7d1" font-family="Source Serif 4, Georgia, serif" font-size="15">31 March 1897</text>
+            <text x="115" y="92" text-anchor="middle" fill="#8d95a6" font-size="11.5">Rathkeale Workhouse</text>
+            <text x="347" y="76" text-anchor="middle" fill="#f4efe4" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="20" font-weight="700">&ldquo;Widow of a blacksmith&rdquo;</text>
+            <text x="612" y="74" text-anchor="middle" fill="#c2c7d1" font-family="Source Serif 4, Georgia, serif" font-size="15">Typhoid fever</text>
+            <text x="612" y="92" text-anchor="middle" fill="#8d95a6" font-size="11.5">No home place recorded</text>
+          </svg>
+        </div>
+
+        <p class="lede">In March 1897 she was taken ill with typhoid fever — burning up, weakening by the day — and she died in the <b>Rathkeale workhouse</b>. People dreaded that door because you did not enter it unless everything else had failed. Her death record gives no home place. After ten years of raising those children alone, it describes her only as a <b>&ldquo;widow of a blacksmith.&rdquo;</b></p>
+        <p class="lede small">Michael John was eleven. He grew up anyway, and carried all of it with him across the ocean.</p>
+        <div class="unit" data-unit="34+35>17"></div>
+      </div>
+    </section>
+
+    <!-- 12 · PATRICK OF AMERICA (SOMBER — RIGHT AFTER MARY) -->
+    <section class="slide hasrail" data-tone="somber" data-title="Patrick of America" data-meta="Ardagh · Forest City, PA" data-acc="#7d8ea3" data-wash-a="rgba(125,142,163,.12)" data-wash-b="rgba(79,168,160,.08)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Jerry Adams</b><span>your dad</span></div>
+          <div class="rnode"><b>Gerald Adams</b><span>your grandpa</span></div>
+          <div class="rnode"><b>Michael John Adams</b><span>your great-grandpa</span></div>
+          <div class="rnode"><b>Mary O&rsquo;Hara</b><span>your great-great-grandma</span></div>
+          <div class="rnode hot"><b>Bryan O&rsquo;Hara</b><span>your 3× great-grandpa</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 12 ·</span> The O&rsquo;Hara line</p>
+        <h2 class="display">Patrick<br/>of America.</h2>
+        <p class="lede">Mary O&rsquo;Hara grew up in Glenastar, Co. Limerick. Her brother <b>Patrick</b> — your 2× great-granduncle — got further. He emigrated in <b>1873</b>, worked his way up on the railroad, and became an <b>Erie Railroad foreman at Forest City, Pennsylvania</b>: a man in charge of other men, on the line, in all weather. From America, with a foreman&rsquo;s wages, he did one deliberate thing for the home he had left. He paid for a headstone in the churchyard at Ardagh for his parents — your <b>3× great-grandparents Bryan and Honora O&rsquo;Hara</b> — so their names would be cut in stone where they had lived and died:</p>
+
+        <div class="motif-wrap" aria-label="Engraved Ardagh headstone inscription and Erie Railroad track motif" style="background:#10151d;border-color:#344055">
+          <svg viewBox="0 0 760 124" fill="none">
+            <line x1="20" y1="98" x2="740" y2="98" stroke="#364359" stroke-width="1.5"/>
+            <line x1="20" y1="106" x2="740" y2="106" stroke="#364359" stroke-width="1.5"/>
+            <g stroke="#2a3548" stroke-width="2">
+              <line x1="40" y1="94" x2="40" y2="110"/><line x1="76" y1="94" x2="76" y2="110"/><line x1="112" y1="94" x2="112" y2="110"/><line x1="148" y1="94" x2="148" y2="110"/><line x1="184" y1="94" x2="184" y2="110"/><line x1="220" y1="94" x2="220" y2="110"/>
+              <line x1="540" y1="94" x2="540" y2="110"/><line x1="576" y1="94" x2="576" y2="110"/><line x1="612" y1="94" x2="612" y2="110"/><line x1="648" y1="94" x2="648" y2="110"/><line x1="684" y1="94" x2="684" y2="110"/><line x1="720" y1="94" x2="720" y2="110"/>
+            </g>
+            <path d="M250 112 V34 C250 16, 274 10, 380 10 C486 10, 510 16, 510 34 V112 Z" fill="#18202c" stroke="#7d8ea3" stroke-width="1.5"/>
+            <text x="380" y="42" text-anchor="middle" fill="#8d95a6" font-size="10" font-weight="700" letter-spacing="2">ARDAGH CHURCHYARD</text>
+            <text x="380" y="70" text-anchor="middle" fill="#f4efe4" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="19" font-weight="700">&ldquo;Erected by Patrick, of America.&rdquo;</text>
+            <text x="380" y="94" text-anchor="middle" fill="#8d95a6" font-size="10.5">Bryan &amp; Honora O&rsquo;Hara · Co. Limerick</text>
+          </svg>
+        </div>
+
+        <p class="lede small">In <b>1917</b>, at Forest City, Patrick was <b>killed by a train</b> — the railroad he had built his American life on. He is buried in Pennsylvania, an ocean from his parents. The headstone he paid for still stands over their grave at Ardagh, with his name on it, exactly where he put it.</p>
+        <div class="unit" data-unit="34+35>17+PATRICK"></div>
+      </div>
+    </section>
+
+    <!-- 13 · THE FARMER OF EMLY -->
+    <section class="slide hasrail" data-title="The Farmer of Emly" data-meta="Co. Tipperary → Torrington, CT" data-acc="#c99c4e" data-wash-a="rgba(201,156,78,.15)" data-wash-b="rgba(95,150,118,.08)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Jerry Adams</b><span>your dad</span></div>
+          <div class="rnode"><b>Gerald Adams</b><span>your grandpa</span></div>
+          <div class="rnode"><b>Anna Fitzgerald</b><span>your great-grandma</span></div>
+          <div class="rnode hot"><b>Gerald Fitzgerald</b><span>your great-great-grandpa</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 13 ·</span> The Fitzgerald line</p>
+        <h2 class="display">The farmer<br/>of Emly.</h2>
+        <p class="lede">In <b>Ballinglanna, Co. Tipperary</b>, your great-great-grandfather <b>Gerald Fitzgerald</b> worked the land the way his neighbours did — by season, by weather, by hand. In <b>1872</b> he married <b>Ellen Ryan</b>, your great-great-grandmother, and built a family there before the pull of America reached them too.</p>
+        <p class="lede small">He crossed later in life and settled in <b>Torrington, Connecticut</b>, where the Fitzgeralds put down new roots in mill country. His son Patrick pushed further, becoming a manufacturer in Waterbury. His daughter <b>Anna</b>, your great-grandmother, married a blacksmith&rsquo;s son from Limerick — Michael John Adams, who had lost both parents by eleven — and in that one marriage in Connecticut, Tipperary and Limerick, farmer and forge, joined.</p>
+
+        <div class="minimap-card" data-minimap="emly">
+          <div class="minimap-head"><b>Munster to Connecticut</b><span>Tipperary &amp; Limerick → Torrington, CT</span></div>
+          <div class="minimap-stage"><svg viewBox="0 0 760 324" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cartographic map tracing Gerald Fitzgerald from Emly, Co. Tipperary and Michael John Adams from Co. Limerick to Torrington, Connecticut"></svg></div>
+        </div>
+
+        <div class="chapterfacts">
+          <div class="fact"><b>1872</b><span>Gerald Fitzgerald marries Ellen Ryan in Tipperary</span></div>
+          <div class="fact"><b>2</b><span>Irish counties — Tipperary and Limerick — joined in Connecticut</span></div>
+          <div class="fact"><b>Waterbury</b><span>where his son Patrick rises to manufacturer</span></div>
+        </div>
+        <div class="unit" data-unit="18+19>9"></div>
+      </div>
+    </section>
+
+    <!-- 14 · $16 AND AN OCEAN — MICHAEL KENNEY -->
+    <section class="slide hasrail" data-title="$16 and an Ocean" data-meta="Michael Kenney · June 1903" data-acc="#4fa8a0" data-wash-a="rgba(79,168,160,.17)" data-wash-b="rgba(201,164,92,.09)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Maggie Adams</b><span>your mom</span></div>
+          <div class="rnode"><b>Robert Tremble</b><span>your grandpa</span></div>
+          <div class="rnode"><b>Rita Kenney</b><span>your great-grandma</span></div>
+          <div class="rnode hot"><b>Michael Kenney</b><span>your great-great-grandpa</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 14 ·</span> The Kenney line</p>
+        <h2 class="display">$16 and<br/>an ocean.</h2>
+        <p class="lede">June 1903. Count what he has. Your great-great-grandfather <b>Michael Kenney</b> boards the <i>Cedric</i> at <b>Queenstown</b> — now Cobh, Co. Cork, Ireland&rsquo;s great emigration port, the last Irish soil millions of emigrants ever stood on — with <b>$16 in his pocket</b>. That is all of it. Behind him is Elphin, near Sligo. Ahead of him is an ocean and a city he has never seen.</p>
+
+        <div class="minimap-card" data-minimap="cedric">
+          <div class="minimap-head"><b>SS Cedric · $16 in His Pocket</b><span>June 1903 · Sligo &amp; Queenstown → Springfield</span></div>
+          <div class="minimap-stage"><svg viewBox="0 0 760 324" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cartographic map tracing Michael Kenney from Co. Sligo through Queenstown (Cobh) to Springfield, Massachusetts"></svg></div>
+        </div>
+
+        <p class="lede small">In <b>Springfield, Massachusetts</b>, Michael started at the bottom and worked his way up to <b>street railway foreman</b> — a foreman on the city&rsquo;s streetcars, trusted with a crew and a schedule. And there he met and married <b>Mary Nihill</b>, whose own family carried a quiet, unforgettable turn back in Co. Clare.</p>
+        <div class="chapterfacts">
+          <div class="fact"><b>1903</b><span>the <i>Cedric</i> sails from Queenstown</span></div>
+          <div class="fact"><b>$16</b><span>in Michael Kenney&rsquo;s pocket when he landed in America</span></div>
+          <div class="fact"><b>Foreman</b><span>rose from the bottom on Springfield&rsquo;s streetcars</span></div>
+        </div>
+        <div class="unit" data-unit="52+53>26"></div>
+      </div>
+    </section>
+
+    <!-- 15 · THE WITNESS BECAME THE WIFE — JAMES NIHILL & CATHERINE RYAN -->
+    <section class="slide hasrail" data-title="The Witness Became the Wife" data-meta="Ballycar, Co. Clare · 1875–1901" data-acc="#4fa8a0" data-wash-a="rgba(79,168,160,.14)" data-wash-b="rgba(201,164,92,.09)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Maggie Adams</b><span>your mom</span></div>
+          <div class="rnode"><b>Robert Tremble</b><span>your grandpa</span></div>
+          <div class="rnode"><b>Rita Kenney</b><span>your great-grandma</span></div>
+          <div class="rnode"><b>Mary J. Nihill</b><span>your great-great-grandma</span></div>
+          <div class="rnode hot"><b>Catherine Ryan</b><span>your 3× great-grandma</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 15 ·</span> The Nihill line · Co. Clare</p>
+        <h2 class="display">The witness<br/>became the <em>wife.</em></h2>
+        <p class="lede">Mary Nihill&rsquo;s family farmed at <b>Ballycar, Co. Clare</b>, and their story holds a quiet human turn worth pausing on. In <b>1875</b>, her father <b>James Nihill</b> married Anne Carroll — and standing witness at that wedding, close enough to sign her name to it, was a young woman named <b>Catherine Ryan</b>.</p>
+        <p class="lede small">Four years later, Anne was dead. In <b>1879</b>, James married Catherine. The witness became the wife. She stepped into a house that already held another woman&rsquo;s children and helped raise them as the farm went on. Their son <b>Martin</b> held the Ballycar farm after them, and by 1901 Mary and her younger brothers and sisters were still living under his roof as his <b>&ldquo;step&rdquo; brothers and sisters</b> — one household, two marriages, holding together at Ballycar while Mary crossed to Springfield and married Michael Kenney.</p>
+
+        <div class="motif-wrap" aria-label="Ballycar Co. Clare timeline: 1875 witness, 1879 marriage, 1901 shared household">
+          <svg viewBox="0 0 760 106" fill="none">
+            <path class="arc-draw" style="--arc-delay:.2s" d="M90 52 H670" stroke="#4fa8a0" stroke-width="2.2"/>
+            <circle cx="90" cy="52" r="6" fill="#4fa8a0"/>
+            <text x="90" y="30" text-anchor="middle" fill="#f4efe4" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="700">1875</text>
+            <text x="90" y="78" text-anchor="middle" fill="#8d95a6" font-size="10.5">Catherine signs as witness</text>
+
+            <circle cx="380" cy="52" r="7" fill="#e5cc95" stroke="#4fa8a0" stroke-width="2"/>
+            <text x="380" y="30" text-anchor="middle" fill="#e5cc95" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="700">1879</text>
+            <text x="380" y="78" text-anchor="middle" fill="#c2c7d1" font-size="10.5">James Nihill marries Catherine Ryan</text>
+
+            <circle cx="670" cy="52" r="6" fill="#faf6ec"/>
+            <text x="670" y="30" text-anchor="middle" fill="#faf6ec" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="700">1901</text>
+            <text x="670" y="78" text-anchor="middle" fill="#8d95a6" font-size="10.5">One household at Ballycar</text>
+          </svg>
+        </div>
+
+        <div class="unit" data-unit="54+55>27>13"></div>
+      </div>
+    </section>
+
+    <!-- 16 · FROM KILDARE & ANTRIM — THE COOGANS -->
+    <section class="slide hasrail" data-title="From Kildare & Antrim" data-meta="The Coogan Line · 1770–1910" data-acc="#5f9676" data-wash-a="rgba(95,150,118,.16)" data-wash-b="rgba(201,164,92,.08)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Maggie Adams</b><span>your mom</span></div>
+          <div class="rnode"><b>Kathleen Gail Farrell</b><span>your grandma</span></div>
+          <div class="rnode"><b>Marguerite Clark</b><span>your great-grandma</span></div>
+          <div class="rnode"><b>Katherine Payne</b><span>your 2× great-grandma</span></div>
+          <div class="rnode"><b>Mary Coogan</b><span>your 3× great-grandma</span></div>
+          <div class="rnode"><b>Clement Coogan</b><span>your 4× great-grandpa</span></div>
+          <div class="rnode"><b>Patrick Coogan</b><span>your 5× great-grandpa</span></div>
+          <div class="rnode hot"><b>John Coogan</b><span>your 6× great-grandpa</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 16 ·</span> The Coogan line</p>
+        <h2 class="display">From Kildare &amp; Antrim<br/>to the Berkshires.</h2>
+        <p class="lede">Maggie&rsquo;s maternal grandmother, <b>Kathleen Gail (Farrell) Tremble</b>, carried a fourth distinct quadrant into Springfield — reaching back to two other Irish counties before taking root in western Massachusetts. The trail begins with your <b>6× great-grandfather John Coogan</b>, born in <b>1770 in Leixlip, Co. Kildare</b>, and his son <b>Patrick Coogan</b>, born in Leixlip in April 1792.</p>
+        <p class="lede small">Patrick married <b>Mary Burgess</b>. By 1830 they were in <b>Ballymena, Co. Antrim</b>, where their son <b>Clement Coogan</b> was born on 8 January 1830. Three years later, on 1 June 1833, Mary died in Ballymena — leaving Clement without his mother at age three. Both Patrick (d. February 1866) and Clement (d. December 1910, beside his wife <b>Margaret Davis</b>) crossed the Atlantic and settled in <b>Pittsfield, Massachusetts</b>.</p>
+
+        <div class="minimap-card" data-minimap="coogan">
+          <div class="minimap-head"><b>Four-Stop Migration</b><span>Kildare → Antrim → Pittsfield → Springfield</span></div>
+          <div class="minimap-stage"><svg viewBox="0 0 760 324" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cartographic map tracing the Coogan line from Leixlip, Co. Kildare and Ballymena, Co. Antrim to Pittsfield and Springfield, Massachusetts"></svg></div>
+        </div>
+
+        <div class="unit" data-unit="252+253>126"></div>
+      </div>
+    </section>
+
+    <!-- 17 · FOUR GENERATIONS IN THE BERKSHIRES — PAYNE, CLARK & FARRELL -->
+    <section class="slide hasrail" data-title="Four Generations in Pittsfield" data-meta="Payne, Clark & Farrell → Springfield" data-acc="#5f9676" data-wash-a="rgba(95,150,118,.15)" data-wash-b="rgba(201,164,92,.09)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Maggie Adams</b><span>your mom</span></div>
+          <div class="rnode hot"><b>Kathleen Gail Farrell</b><span>your grandma</span></div>
+          <div class="rnode"><b>Marguerite Clark</b><span>your great-grandma</span></div>
+          <div class="rnode"><b>Katherine Payne</b><span>your 2× great-grandma</span></div>
+          <div class="rnode"><b>Mary Coogan</b><span>your 3× great-grandma</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 17 ·</span> The Payne, Clark &amp; Farrell lines</p>
+        <h2 class="display">Four generations<br/>in the <em>Berkshires.</em></h2>
+        <p class="lede">Once the Coogans reached <b>Pittsfield, Massachusetts</b>, the family stayed for four generations. Clement&rsquo;s daughter <b>Mary E. Coogan</b> (1854–1925) married <b>Thomas F. Payne</b>, born just down the road in Richmond, Massachusetts in 1846. Their daughter <b>Katherine I. Payne</b> (born in Pittsfield in December 1876) married <b>Edward John Clark</b> (1879–1948).</p>
+        <p class="lede small">Katherine and Edward&rsquo;s daughter <b>Marguerite K. Clark</b> (1906–1995) married <b>Frederick James Farrell</b> (1893–1976). And their daughter — your grandmother <b>Kathleen Gail Farrell</b>, born in Pittsfield on 25 July 1938 — carried that century of Berkshire roots east to Springfield when she married <b>Robert F. Tremble</b>.</p>
+
+        <div class="chapterfacts">
+          <div class="fact"><b>1846</b><span>Thomas F. Payne born in Richmond, Massachusetts</span></div>
+          <div class="fact"><b>1876</b><span>Katherine I. Payne born in Pittsfield</span></div>
+          <div class="fact"><b>1938</b><span>Kathleen Gail Farrell born in Pittsfield; settles in Springfield</span></div>
+        </div>
+        <div class="unit" data-unit="14+15>7"></div>
+      </div>
+    </section>
+
+    <!-- 18 · THE CROSSING SOUTH — PIERRE TREMPE -->
+    <section class="slide hasrail" data-title="From Saint-Léon to Chicopee" data-meta="Pierre Trempe · Quebec → MA" data-acc="#b55d63" data-wash-a="rgba(181,93,99,.15)" data-wash-b="rgba(95,150,118,.08)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Maggie Adams</b><span>your mom</span></div>
+          <div class="rnode"><b>Robert Tremble</b><span>your grandpa</span></div>
+          <div class="rnode"><b>Edward Tremble Jr.</b><span>your great-grandpa</span></div>
+          <div class="rnode"><b>Edward Tremble Sr.</b><span>your great-great-grandpa</span></div>
+          <div class="rnode hot"><b>Pierre Trempe</b><span>your 3× great-grandpa</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 18 ·</span> The Trempe / Tremble line</p>
+        <h2 class="display">The crossing<br/>south to <em>Chicopee.</em></h2>
+        <p class="lede">Some lines cross oceans every generation. The Quebec side stayed in the same French-speaking farming parishes of <b>Maskinongé</b>, handing down the same names and the same farms winter after winter — until it moved south to New England. Your <b>3× great-grandfather Pierre Trempe</b> — son of <b>Jean-Baptiste Trempe</b> and <b>Theotiste Paulin</b> — was born on <b>9 February 1839</b> in <b>Saint-Léon-le-Grand, Quebec</b>.</p>
+        <p class="lede small">Pierre was the one who brought the family south to the mill city of <b>Chicopee, Massachusetts</b>, where New England ears gradually softened <b>Trempe</b> into <b>Tremble</b>. He married <b>Marie-Georgianna Millette</b> of Sainte-Anne-d&rsquo;Yamachiche, so that when their children grew up in Massachusetts, they carried old Quebec in both parents — and in every name behind them.</p>
+
+        <div class="minimap-card" data-minimap="quebec">
+          <div class="minimap-head"><b>South from the St. Lawrence</b><span>Maskinongé, QC → Chicopee &amp; Springfield</span></div>
+          <div class="minimap-stage"><svg viewBox="0 0 760 324" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cartographic map tracing Pierre Trempe and Marie-Georgianna Millette from Maskinonge, Quebec south to Chicopee and Springfield, Massachusetts"></svg></div>
+        </div>
+
+        <div class="unit" data-unit="96+97>48>24"></div>
+      </div>
+    </section>
+
+    <!-- 19 · TEN GENERATIONS IN OLD QUEBEC — MARIE-GEORGIANNA MILLETTE -->
+    <section class="slide hasrail" data-title="Deep Roots in Old Quebec" data-meta="Millette Line · 1756–1990" data-acc="#b55d63" data-wash-a="rgba(181,93,99,.15)" data-wash-b="rgba(201,164,92,.08)">
+      <div class="inner">
+        <aside class="rail" aria-label="Your line to this chapter">
+          <p class="rail-title">Your line</p>
+          <div class="rnode"><b>You</b></div>
+          <div class="rnode"><b>Maggie Adams</b><span>your mom</span></div>
+          <div class="rnode"><b>Robert Tremble</b><span>your grandpa</span></div>
+          <div class="rnode"><b>Edward Tremble Jr.</b><span>your great-grandpa</span></div>
+          <div class="rnode"><b>Edward Tremble Sr.</b><span>your great-great-grandpa</span></div>
+          <div class="rnode"><b>Georgianna Millette</b><span>your 3× great-grandma</span></div>
+          <div class="rnode"><b>Benjamin Milette</b><span>your 4× great-grandpa</span></div>
+          <div class="rnode"><b>Jean-Baptiste Milet</b><span>your 5× great-grandpa</span></div>
+          <div class="rnode"><b>Augustin Milette IV</b><span>your 6× great-grandpa</span></div>
+          <div class="rnode hot"><b>Augustin Milette III</b><span>your 7× great-grandpa</span></div>
+        </aside>
+        <p class="kick"><span class="no">Chapter 19 ·</span> The Millette line</p>
+        <h2 class="display">Ten generations<br/>in old Quebec.</h2>
+        <p class="lede">Pierre&rsquo;s wife, <b>Marie-Georgianna Millette</b> — born 5 November 1854 in <b>Sainte-Anne-d&rsquo;Yamachiche</b> — carries the deepest line in the entire tree. Behind Georgianna stand her father <b>Benjamin Milette</b> (1825–1889) and mother <b>Domitilde Pepin</b>; her grandfather <b>Jean-Baptiste Milet</b>, a working man who died on <b>6 August 1841</b> after a saw took his arm in a mill accident; <b>Augustin Milette IV</b>; and <b>Augustin Milette III</b>, who died on <b>18 May 1756</b>.</p>
+
+        <div class="motif-wrap" aria-label="Chronological ten-generation timeline from Augustin Milette III in 1756 to Shane Adams in 1990">
+          <svg viewBox="0 0 760 112" fill="none">
+            <line x1="52" y1="54" x2="708" y2="54" stroke="#3c2a30" stroke-width="2"/>
+            <path class="arc-draw" style="--arc-delay:.2s" d="M52 54 H708" stroke="#b55d63" stroke-width="3"/>
+            <circle cx="52" cy="54" r="6" fill="#e5cc95"/>
+            <circle cx="198" cy="54" r="5" fill="#f4efe4"/>
+            <circle cx="344" cy="54" r="5.5" fill="#e5cc95"/>
+            <circle cx="526" cy="54" r="4" fill="#b55d63"/>
+            <circle cx="708" cy="54" r="6" fill="#faf6ec"/>
+
+            <text x="52" y="28" text-anchor="middle" fill="#e5cc95" font-family="Playfair Display, Georgia, serif" font-size="14" font-weight="800">1756</text>
+            <text x="52" y="80" text-anchor="middle" fill="#c2c7d1" font-size="10">Augustin III dies</text>
+            <text x="52" y="94" text-anchor="middle" fill="#8d95a6" font-size="9.5">Gen 10</text>
+
+            <text x="198" y="28" text-anchor="middle" fill="#f4efe4" font-size="12.5" font-weight="700">1841</text>
+            <text x="198" y="80" text-anchor="middle" fill="#c2c7d1" font-size="10">Jean-Baptiste Milet</text>
+            <text x="198" y="94" text-anchor="middle" fill="#8d95a6" font-size="9.5">Mill saw accident · Gen 8</text>
+
+            <text x="344" y="28" text-anchor="middle" fill="#e5cc95" font-size="12.5" font-weight="700">1854</text>
+            <text x="344" y="80" text-anchor="middle" fill="#c2c7d1" font-size="10">Georgianna Millette b.</text>
+            <text x="344" y="94" text-anchor="middle" fill="#8d95a6" font-size="9.5">Yamachiche · Gen 6</text>
+
+            <text x="526" y="28" text-anchor="middle" fill="#c2c7d1" font-size="12" font-weight="700">1913</text>
+            <text x="526" y="80" text-anchor="middle" fill="#8d95a6" font-size="10">Edward Tremble Jr.</text>
+            <text x="526" y="94" text-anchor="middle" fill="#8d95a6" font-size="9.5">Chicopee · Gen 4</text>
+
+            <text x="708" y="28" text-anchor="middle" fill="#faf6ec" font-family="Playfair Display, Georgia, serif" font-size="14" font-weight="800">1990</text>
+            <text x="708" y="80" text-anchor="middle" fill="#e5cc95" font-size="10">Shane Adams</text>
+            <text x="708" y="94" text-anchor="middle" fill="#8d95a6" font-size="9.5">Gen 1</text>
+          </svg>
+        </div>
+
+        <p class="lede small">Across those generations, the Millettes married into the Pepins, Marcouillers, Guilmettes, Bertrands, and Rivards of Maskinongé — ten generations deep, reaching back before the American Revolution.</p>
+        <div class="unit" data-unit="196>98>49"></div>
+      </div>
+    </section>
+
+    <!-- 20 · FINALE — TEN GENERATIONS, SPRAWLING OUT + AGGREGATE PAYOFF -->
+    <section class="slide finale" data-title="The Family, Sprawling Out" data-meta="Interactive 10-Generation Tree" data-acc="#c9a45c" data-wash-a="rgba(201,164,92,.14)" data-wash-b="rgba(79,168,160,.08)">
+      <div class="inner" id="page">
+        <div class="finalehead">
+          <p class="kick"><span class="no">Chapter 20 ·</span> Finale · The Full Tree</p>
+          <h2>Ten generations<br/>of two families.</h2>
+          <p>Generation by generation, the tree opens back through parents and grandparents to the 7× great-grandparents. Click any card to inspect their life and jump back to their chapter, filter by family branch, or search by surname.</p>
+        </div>
+
+        <div class="bigstats" aria-label="Family tree totals">
+          <div class="bigstat" style="--stat-acc:#c9a45c"><b class="count" data-to="211">0</b><span>People in the full tree</span></div>
+          <div class="bigstat" style="--stat-acc:#4fa8a0"><b class="count" data-to="71">0</b><span>Families</span></div>
+          <div class="bigstat" style="--stat-acc:#5f9676"><b class="count" data-to="85">0</b><span>Direct ancestors placed</span></div>
+          <div class="bigstat" style="--stat-acc:#b55d63"><b class="count" data-to="10">0</b><span>Generations deep</span></div>
+        </div>
+
+        <div class="tree-toolbar">
+          <div class="tree-filter-row">
+            <div class="branch-pills" id="branchPills" role="group" aria-label="Filter tree by branch">
+              <button type="button" class="branch-pill active" data-branch="all">All</button>
+              <button type="button" class="branch-pill" data-branch="adams">Adams</button>
+              <button type="button" class="branch-pill" data-branch="ohara">O&rsquo;Hara</button>
+              <button type="button" class="branch-pill" data-branch="tremble">Tremble / Milette</button>
+              <button type="button" class="branch-pill" data-branch="farrell">Farrell / Coogan</button>
+            </div>
+            <div class="search-wrap">
+              <input type="text" id="treeSearch" class="search-input" placeholder="Search surname or name…" aria-label="Search ancestors by name or surname" />
+              <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">×</button>
+              <span id="searchCount" class="search-count" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="sprawlcontrols">
+            <button type="button" id="btnReplay" class="primary">↺ Replay</button>
+            <button type="button" id="btnStep">Next generation →</button>
+            <button type="button" id="btnFitAll">Fit full tree</button>
+            <button type="button" id="btnResetYoungest">Reset to youngest</button>
+            <button type="button" id="btnZoomOut" class="zoom-btn" aria-label="Zoom out">−</button>
+            <button type="button" id="btnZoomIn" class="zoom-btn" aria-label="Zoom in">+</button>
+            <span class="sprawlstatus" id="sprawlStatus">The youngest generation</span>
+          </div>
+        </div>
+        <p class="treehint">Drag to pan, pinch or scroll to zoom, and click any card to see their life, parents, children, and story chapter.</p>
+
+        <div class="treestage" id="treeStage">
+          <div class="treesizer" id="treeSizer">
+            <div class="treescaler" id="treeScaler">
+              <div class="treecanvas" id="treeCanvas" role="tree" aria-label="Interactive 10-generation branching family tree"></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="closing">
+          <p class="closing-big">From Skehanagh, Emly, Ballycar, Leixlip, Ballymena, Barnsley and Saint-Léon — to Springfield, Torrington, Chicopee, Greenfield and Pittsfield.</p>
+          <p class="closing-sub">211 people. 71 families. 85 direct ancestors across 10 generations. Blacksmiths, farmers, weavers, miners, and railroad foremen who left Ireland, Quebec, and England — in famine, in poverty, and in search of work — and built their lives in New England. The forges are cold and the looms are still, but the names endure here because they kept going.</p>
+        </section>
+        <footer class="colophon">
+          <p>The Adamses &amp; The Trembles · 1756–2026 · Springfield, Massachusetts</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="decknav" aria-label="Story navigation">
+    <button type="button" class="nav-btn" id="btnPrev">← Back</button>
+    <button type="button" class="nav-center" id="btnCounter" aria-haspopup="dialog" aria-controls="chaptersDrawer">
+      Chapter <b id="counterNum">1</b> of <span id="counterTotal">20</span>
+    </button>
+    <button type="button" class="nav-btn next" id="btnNext">Next →</button>
+  </nav>
+</div>
+
+<!-- Backdrop Overlay -->
+<div class="overlay" id="overlay" aria-hidden="true"></div>
+
+<!-- Full 1865 Poem Modal (16 Stanzas Verbatim) -->
+<div class="modal-dialog" id="poemModal" role="dialog" aria-modal="true" aria-labelledby="poemModalTitle" aria-hidden="true">
+  <div class="poem-modal-sheet">
+    <button type="button" class="modal-close-btn" id="btnClosePoem" aria-label="Close poem">Close ✕</button>
+    <p class="poem-title" id="poemModalTitle">The Eviction</p>
+    <p class="poem-byline">Michael Segrave</p>
+    <p class="poem-epigraph">&ldquo;A working man, a weaver by trade, an Irishman, residing in Barnsley, Yorkshire.&rdquo;</p>
+    <div class="poem-rule" aria-hidden="true"><span></span><i></i><span></span></div>
+    <div class="poem-body">
+      <p class="stanza">A wretched quilt, and bed of straw —<br/>A shrunken Frame, and hoary hair;<br/>Full eighty winters&rsquo; snows she saw,<br/>Now famine&rsquo;s fever laid her there;</p>
+      <p class="stanza">And Malachi, her boy, is gone<br/>Across the broad Atlantic wave;<br/>A daughter of her eldest son<br/>Is left to see her in her grave —</p>
+      <p class="stanza">A maiden purer than the glow<br/>That tints the snow when Spring is bright;<br/>Now down her cheeks the hot tears flow,<br/>And she has watched the dreary night.</p>
+      <p class="stanza">Oft startled by the dismal croak,<br/>The raven&rsquo;s and the banshee&rsquo;s cry;<br/>Nor tasted sleep till daylight broke —<br/>O God, what horror meets her eye!</p>
+      <p class="stanza">A band of ruffians burst the door,<br/>With huge crowbar, and torch in hand,<br/>Sent by their ruthless lord to clear<br/>The rightful owners off the land,</p>
+      <p class="stanza">Whose muscles raised his fairy hall,<br/>Whose sweat increased his pampered pride;<br/>Poor slaves! though they seemed happy all<br/>Before the former landlord died.</p>
+      <p class="stanza">Now famine is the peasant&rsquo;s lot —<br/>And hear the hapless maiden pray,<br/>&ldquo;For pity spare this humble cot<br/>Till that shrunk Form be laid in clay!&rdquo;</p>
+      <p class="stanza">But &ldquo;fire the thatch, the birds will fly!&rdquo;<br/>That landlord&rsquo;s cry, — she hears no more;<br/>The light has fled her once bright eye,<br/>And she sinks senseless on the floor.</p>
+      <p class="scenebreak" aria-hidden="true">* &nbsp; * &nbsp; *</p>
+      <p class="stanza">The people fly from hill and vale,<br/>While flames illuminate the sky,<br/>And learn grim oppression&rsquo;s tale<br/>With fiery vengeance in each eye;</p>
+      <p class="stanza">And foremost was a youth as brave<br/>As ever trod the earth before;<br/>He raised her in his arms — &ldquo;Oh, save —<br/>She&rsquo;s breathing now — she is no more!</p>
+      <p class="stanza">&ldquo;Oh, speak, Kathleen, my darling bright,<br/>My own adored Cushla-ma-chree!<br/>Ah, no, thy spirit&rsquo;s ta&rsquo;en its flight!<br/>Revenge is all that&rsquo;s left to me.&rdquo;</p>
+      <p class="stanza">&ldquo;Oh, patience, youth,&rdquo; a voice now spoke,<br/>&ldquo;To-night, at ten, we meet to try<br/>The villain who has dealt death&rsquo;s stroke,<br/>And by God&rsquo;s light he&rsquo;ll surely die!&rdquo;</p>
+      <p class="stanza">The pale moon issued from a cloud,<br/>The earth received its murdered dead,<br/>And, paler than the victim&rsquo;s shroud,<br/>The lover o&rsquo;er the mountain sped:</p>
+      <p class="stanza">A cavern reached — the jury there —<br/>The murderer is guilty found!<br/>&ldquo;Then ere to-morrow&rsquo;s sun, I swear<br/>To fell the tyrant to the ground!&rdquo;</p>
+      <p class="stanza">Now daylight bounds with happy speed,<br/>The hounds are panting for the chase;<br/>His lordship on a prancing steed<br/>Comes forth — ha! who said, &ldquo;Villain base!&rdquo;</p>
+      <p class="stanza">The dreaded voice rings in his ear —<br/>&ldquo;Vile murderer, thy day is o&rsquo;er!&rdquo;<br/>The tyrant shakes with rage and fear —<br/>And groans — and falls to rise no more.</p>
+    </div>
+    <p class="poem-source">From Ralph Varian&rsquo;s <i>Street Ballads, Popular Poetry, and Household Songs of Ireland</i> (1865), pp. 109–111.</p>
+  </div>
+</div>
+
+<!-- Chapters Quick-Jump Drawer -->
+<aside class="drawer" id="chaptersDrawer" role="dialog" aria-modal="true" aria-labelledby="chaptersDrawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h3 id="chaptersDrawerTitle">Chapters</h3>
+    <button type="button" class="drawer-close" id="btnCloseChapters">Close ✕</button>
+  </div>
+  <div class="drawer-body">
+    <ul class="chap-list" id="chapList"></ul>
+  </div>
+</aside>
+
+<!-- Ancestor Inspector Drawer -->
+<aside class="drawer" id="inspectorDrawer" role="dialog" aria-modal="true" aria-labelledby="inspName" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>Family Member</h3>
+    <button type="button" class="drawer-close" id="btnCloseInspector">Close ✕</button>
+  </div>
+  <div class="drawer-body" id="inspectorBody"></div>
+</aside>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     1. VERIFIED GENEALOGICAL DATA (86 PEOPLE + 5 SIBLINGS)
+     Includes verified updates:
+     - PEOPLE["8"]: Cahermoyle standardized
+     - PEOPLE["46"]: c. 1819–1823 · Drogheda, Ireland
+     - PEOPLE["47"]: Mary (Divine) Segrave (GRO birth-index spelling)
+     ============================================================ */
+  var PEOPLE = {
+    "1":{"n":"Shane Adams","b":"1990-11-07","d":"","g":"probable"},
+    "2":{"n":"Gerald Thomas \u201cJerry\u201d Adams","b":"1962 \u00b7 Springfield, Massachusetts, USA","d":"","g":"probable"},
+    "3":{"n":"Marguerite \u201cMaggie\u201d (Tremble) Adams","b":"1964 \u00b7 Springfield, Massachusetts, USA","d":"","g":"probable"},
+    "4":{"n":"Gerald Joseph Adams","b":"1921-03-04 \u00b7 Torrington, Connecticut, USA","d":"1999-12-31 \u00b7 Holyoke, Massachusetts, USA","g":"possible"},
+    "5":{"n":"Helene O. (O'Hara) Adams","b":"1927-12-24 \u00b7 Montague, Massachusetts, USA","d":"2016-10-23 \u00b7 Agawam, Massachusetts, USA","g":"possible"},
+    "6":{"n":"Robert F. Tremble","b":"1937-09-20 \u00b7 Springfield, Massachusetts, USA","d":"2016-05-02 \u00b7 Longmeadow, Massachusetts, USA","g":"possible"},
+    "7":{"n":"Kathleen Gail (Farrell) Tremble","b":"1938-07-25 \u00b7 Pittsfield, Massachusetts, USA","d":"1984-09-10 \u00b7 Springfield, Massachusetts, USA","g":"possible"},
+    "8":{"n":"Michael John Adams","b":"1885-10-20 \u00b7 Cahermoyle, Co. Limerick, Ireland","d":"1948-01-05 \u00b7 Torrington, Connecticut, USA","g":"possible"},
+    "9":{"n":"Anna V. Fitzgerald","b":"ABT 1891 \u00b7 Connecticut, USA","d":"1950-01-02 \u00b7 Torrington, Connecticut, USA","g":"confirmed"},
+    "10":{"n":"Philip J. O'Hara Sr.","b":"","d":"1976-05-06","g":"possible"},
+    "11":{"n":"Helene Cecelia (Monahan) O'Hara","b":"1908-03-23","d":"1993-11-30 \u00b7 Greenfield, Massachusetts, USA","g":"possible"},
+    "12":{"n":"Edward C. Tremble Jr.","b":"1913-04-06 \u00b7 Chicopee, Massachusetts, USA","d":"2005-10-08 \u00b7 Longmeadow, Massachusetts, USA","g":"possible"},
+    "13":{"n":"Rita Mae Kenney","b":"1916-07-01 \u00b7 Springfield, Massachusetts, USA","d":"2010-10-15 \u00b7 Longmeadow, Massachusetts, USA","g":"probable"},
+    "14":{"n":"Frederick James Farrell","b":"1893","d":"1976","g":"probable"},
+    "15":{"n":"Marguerite K. Clark","b":"1906","d":"1995","g":"probable"},
+    "16":{"n":"Michael Adams Sr.","b":"ABT 1852","d":"1887-10-21 \u00b7 Skehanagh, Co. Limerick, Ireland","g":"possible"},
+    "17":{"n":"Mary (O'Hara) Adams","b":"ABT 1854","d":"1897-03-31 \u00b7 Rathkeale Workhouse, Co. Limerick, Ireland","g":"possible"},
+    "18":{"n":"Gerald Fitzgerald","b":"ABT 1833","d":"ABT 1902 \u00b7 Torrington, Connecticut, USA","g":"possible"},
+    "19":{"n":"Ellen (Ryan) Fitzgerald","b":"ABT 1851","d":"1927-05-16 \u00b7 Torrington, Connecticut, USA","g":"possible"},
+    "20":{"n":"James Henry O'Hara Sr.","b":"1871-08 \u00b7 Deerfield, Massachusetts, USA","d":"1937 \u00b7 Greenfield, Massachusetts, USA","g":"possible"},
+    "21":{"n":"Rose Anna McKiernan","b":"1869","d":"1937","g":"possible"},
+    "22":{"n":"Edward Joseph Monahan","b":"1860-12 \u00b7 Wigan, Lancashire, England","d":"1928","g":"possible"},
+    "23":{"n":"Eliza M. Seagrave (Monahan)","b":"1865 \u00b7 Barnsley, Yorkshire, England","d":"1933","g":"possible"},
+    "24":{"n":"Edward C. Tremble Sr.","b":"1883-12-27 \u00b7 Canada","d":"1960-05-04 \u00b7 Chicopee, Massachusetts, USA","g":"possible"},
+    "25":{"n":"Isabelle Gertrude Hopkins (Tremble)","b":"1884-09-28 \u00b7 West Springfield, Massachusetts, USA","d":"1959-08 \u00b7 Chicopee, Massachusetts, USA","g":"possible"},
+    "26":{"n":"Michael James Kenney","b":"1884-10-28 \u00b7 Sligo, Ireland","d":"1947-12-14 \u00b7 Springfield, Massachusetts, USA","g":"possible"},
+    "27":{"n":"Mary J. Nihill","b":"1880-08-09 \u00b7 O'Briensbridge / Ballycar, Co. Clare, Ireland","d":"1927-07-13","g":"possible"},
+    "28":{"n":"Frederick W. Farrell","b":"1865","d":"","g":"possible"},
+    "29":{"n":"Susan Davison","b":"","d":"","g":"possible"},
+    "30":{"n":"Edward John Clark","b":"1879","d":"1948","g":"possible"},
+    "31":{"n":"Katherine I. Payne (Clark)","b":"1876-12-02 \u00b7 Pittsfield, Massachusetts, USA","d":"","g":"possible"},
+    "32":{"n":"Michael Adams","b":"ABT 1800","d":"1875-09-19 \u00b7 Skehanagh, Co. Limerick, Ireland","g":"confirmed"},
+    "33":{"n":"Joanna (Johanna) Dillon","b":"","d":"","g":"probable"},
+    "34":{"n":"Bryan O'Hara","b":"ABT 1819","d":"1867-01-12 \u00b7 Glenastar, Ardagh, Co. Limerick, Ireland","g":"possible"},
+    "35":{"n":"Honora (McMahon) O'Hara","b":"ABT 1807","d":"1873-12-22 \u00b7 Ashgrove, Co. Limerick, Ireland","g":"confirmed"},
+    "36":{"n":"Patrick Fitzgerald","b":"","d":"","g":"probable"},
+    "37":{"n":"Ellen Gubbins","b":"","d":"","g":"possible"},
+    "38":{"n":"Patrick Ryan","b":"","d":"","g":"probable"},
+    "39":{"n":"Honora Keough","b":"","d":"","g":"probable"},
+    "40":{"n":"Richard Stephen O'Hara","b":"1845-05-01 \u00b7 Ireland","d":"1933","g":"confirmed"},
+    "41":{"n":"Ellen Bridget Bulman (O'Hara)","b":"ABT 1843 \u00b7 Glanworth, Co. Cork, Ireland","d":"1917-07-10 \u00b7 Greenfield, Massachusetts, USA","g":"possible"},
+    "44":{"n":"Edward Monaghan (senior)","b":"ABT 1831 \u00b7 Ireland","d":"BEF 1899-09-12 \u00b7 Buckland, Massachusetts, USA","g":"probable"},
+    "45":{"n":"Bridget (Haley) Monaghan","b":"ABT 1831 \u00b7 Ireland","d":"1896-07-25 \u00b7 Shelburne Falls, Massachusetts, USA","g":"possible"},
+    "46":{"n":"Michael Segrave","b":"1823 \u00b7 Drogheda, Ireland","d":"1875 \u00b7 Wigan, Lancashire, England","g":"possible"},
+    "47":{"n":"Mary (Divine) Segrave","b":"ABT 1832 \u00b7 Ireland","d":"ABT 1876-04 \u00b7 Wigan, Lancashire, England","g":"probable"},
+    "48":{"n":"Pierre Trempe","b":"1839-02-09 \u00b7 Saint-Leon-le-Grand, Quebec","d":"AFT 1918","g":"confirmed"},
+    "49":{"n":"Marie-Georgianna Millette (Georgianna)","b":"1854-11-05 \u00b7 Sainte-Anne-d'Yamachiche, Quebec","d":"1909-09-25","g":"confirmed"},
+    "50":{"n":"Thomas F. Hopkins","b":"1850-12 \u00b7 England","d":"1920-11-27 \u00b7 Chicopee, Massachusetts, USA","g":"possible"},
+    "51":{"n":"Anna / Anastasia (Kenney) Hopkins","b":"ABT 1853 \u00b7 Ireland","d":"1917-01-22","g":"confirmed"},
+    "52":{"n":"Michael Kenney","b":"","d":"","g":"confirmed"},
+    "53":{"n":"Bridget Caughney","b":"","d":"","g":"confirmed"},
+    "54":{"n":"James Nihill (Nihil)","b":"ABT 1843","d":"1893-12-12","g":"possible"},
+    "55":{"n":"Catherine (Ryan) Nihill","b":"ABT 1848","d":"1894-02-18 \u00b7 Ballycar, Co. Clare, Ireland","g":"confirmed"},
+    "62":{"n":"Thomas F. Payne","b":"1846-07-28 \u00b7 Richmond, Massachusetts, USA","d":"1920-01-10 \u00b7 Pittsfield, Massachusetts, USA","g":"probable"},
+    "63":{"n":"Mary E. (Coogan) Payne","b":"1854","d":"1925-10-19 \u00b7 Pittsfield, Massachusetts, USA","g":"probable"},
+    "80":{"n":"Richard O'Hara (senior)","b":"","d":"","g":"confirmed"},
+    "81":{"n":"Mary McKenna","b":"","d":"","g":"confirmed"},
+    "82":{"n":"Robert Bulman","b":"","d":"Ireland","g":"probable"},
+    "83":{"n":"Ellen (Murphy) Bulman","b":"","d":"ABT 1870 \u00b7 Greenfield, Massachusetts, USA","g":"confirmed"},
+    "96":{"n":"Jean-Baptiste Trempe","b":"","d":"BEF 1872-09-10","g":"confirmed"},
+    "97":{"n":"Theotiste Paulin","b":"","d":"","g":"confirmed"},
+    "98":{"n":"Benjamin Milette","b":"1825-08-10 \u00b7 Saint-Leon-le-Grand, Quebec","d":"1889-05-30 \u00b7 Saint-Etienne-des-Gres, Quebec","g":"possible"},
+    "99":{"n":"Domitilde Pepin","b":"1831-07-28 \u00b7 Saint-Leon-le-Grand, Quebec","d":"1875-01-22 \u00b7 Saint-Barnabe, Quebec","g":"confirmed"},
+    "100":{"n":"Thomas Hopkins","b":"","d":"","g":"probable"},
+    "101":{"n":"Mary Madden","b":"","d":"","g":"possible"},
+    "102":{"n":"Patrick Kenney","b":"","d":"","g":"possible"},
+    "103":{"n":"Margaret Joyce","b":"","d":"","g":"possible"},
+    "126":{"n":"Clement Coogan","b":"1830-01-08 \u00b7 Ballymena, Co. Antrim, Ireland","d":"1910-12-07 \u00b7 Pittsfield, Massachusetts, USA","g":"possible"},
+    "127":{"n":"Margaret (Davis) Coogan","b":"ABT 1829 \u00b7 Ireland","d":"1913-03-30 \u00b7 Pittsfield, Massachusetts, USA","g":"probable"},
+    "196":{"n":"Jean Baptiste Milet","b":"ABT 1788","d":"1841-08-06 \u00b7 Saint-Leon-le-Grand, Quebec","g":"probable"},
+    "197":{"n":"Rose (Rosalie) Marcouille / Marcouiller","b":"","d":"","g":"probable"},
+    "198":{"n":"Maximilien Pepin","b":"","d":"","g":"probable"},
+    "199":{"n":"Euphrosine Guilmet (Guilmette)","b":"","d":"","g":"probable"},
+    "252":{"n":"Patrick Coogan (of Leixlip)","b":"1792-04 \u00b7 Leixlip, Co. Kildare, Ireland","d":"1866-02-08 \u00b7 Pittsfield, Massachusetts, USA","g":"probable"},
+    "253":{"n":"Mary Burgess","b":"ABT 1800 \u00b7 Ireland","d":"1833-06-01 \u00b7 Ballymena, Co. Antrim, Ireland","g":"probable"},
+    "254":{"n":"John Davis","b":"","d":"","g":"probable"},
+    "255":{"n":"Mary (Kenny) Davis","b":"","d":"","g":"probable"},
+    "392":{"n":"Augustin Milette IV","b":"","d":"","g":"probable"},
+    "394":{"n":"Pierre Marcouiller","b":"","d":"","g":"probable"},
+    "395":{"n":"Marguerite Isabel","b":"","d":"","g":"probable"},
+    "396":{"n":"Maximilien Pepin Sr.","b":"","d":"","g":"probable"},
+    "397":{"n":"Josephte Bertrand","b":"","d":"BEF 1825-10-17","g":"confirmed"},
+    "398":{"n":"Jean-Baptiste Guilmette","b":"","d":"","g":"possible"},
+    "399":{"n":"Amable Rivard","b":"","d":"","g":"possible"},
+    "504":{"n":"John Coogan","b":"ABT 1770 \u00b7 Leixlip, Co. Kildare, Ireland","d":"","g":"probable"},
+    "784":{"n":"Augustin Milette III","b":"","d":"1756-05-18","g":"probable"}
+  };
+
+  var SIBS = [
+    {key:"sib0", name:"Kate", rel:"Sister", off:-1, dt:""},
+    {key:"sib1", name:"Shane Adams", rel:"You", off:0, me:true, dt:"b. 7 Nov 1990", ahn:1},
+    {key:"sib2", name:"Ben", rel:"Brother", off:1, dt:""},
+    {key:"sib3", name:"Thomas", rel:"Brother", off:2, dt:""},
+    {key:"sib4", name:"Veronica (Adams) Siebold", rel:"Sister", off:3, dt:""}
+  ];
+
+  /* Map ancestors to their story chapter index (0-based out of 20) */
+  var CHAPTER_FOR_AHN = {
+    2:1, 3:1,
+    80:4, 81:4, 40:4, 41:4, 82:4, 83:4, 20:4, 10:4, 5:4,
+    46:5, 47:5, 23:5,
+    44:7, 45:7, 22:7, 11:7,
+    32:8, 33:8, 16:8,
+    8:9, 4:9,
+    17:10,
+    34:11, 35:11,
+    18:12, 19:12, 9:12, 36:12, 37:12, 38:12, 39:12,
+    26:13, 52:13, 53:13,
+    27:14, 13:14, 54:14, 55:14,
+    504:15, 252:15, 253:15, 126:15, 127:15, 254:15, 255:15,
+    7:16, 14:16, 15:16, 28:16, 29:16, 30:16, 31:16, 62:16, 63:16,
+    48:17, 96:17, 97:17, 24:17, 12:17, 6:17,
+    49:18, 98:18, 99:18, 196:18, 197:18, 198:18, 199:18, 392:18, 394:18, 395:18, 396:18, 397:18, 398:18, 399:18, 784:18
+  };
+
+  function genOf(a){ return Math.floor(Math.log2(a)) + 1; }
+  function relOf(a){
+    if(a === 1) return "You";
+    var g = genOf(a), male = (a % 2 === 0);
+    var word = male ? "grandfather" : "grandmother";
+    if(g === 2) return male ? "Father" : "Mother";
+    if(g === 3) return male ? "Grandfather" : "Grandmother";
+    if(g === 4) return "Great-" + word;
+    if(g === 5) return "Great-great-" + word;
+    return (g - 3) + "\u00d7 great-" + word;
+  }
+
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmtDate(s){
+    if(!s) return "";
+    if(s.indexOf("c. ") === 0) return s;
+    var m = s.match(/^(ABT |BEF |AFT )?(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?(.*)$/);
+    if(!m) return s;
+    var prefix = m[1] ? m[1].replace("ABT ","").replace("BEF ","before ").replace("AFT ","after ") : "";
+    var out = prefix;
+    if(m[4]) out += parseInt(m[4],10) + " " + MONTHS[parseInt(m[3],10)-1] + " " + m[2];
+    else if(m[3]) out += MONTHS[parseInt(m[3],10)-1] + " " + m[2];
+    else out += m[2];
+    return out + (m[5] || "");
+  }
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function cardHTML(a){
+    var p = PEOPLE[a];
+    if(!p) return "";
+    var cls = "card" + (a === 1 ? " root" : "");
+    var h = '<div class="' + cls + '"><div class="ahn"><span>No. ' + a + '</span></div>'
+          + '<div class="nm">' + esc(p.n) + '</div>'
+          + '<div class="rel">' + relOf(a) + '</div>';
+    if(p.b) h += '<div class="dt">b. ' + esc(fmtDate(p.b)) + '</div>';
+    if(p.d) h += '<div class="dt">d. ' + esc(fmtDate(p.d)) + '</div>';
+    if(!p.b && !p.d) h += '<div class="dt">dates not yet established</div>';
+    return h + '</div>';
+  }
+
+  function patrickCollateralHTML(){
+    return '<div class="card collateral">'
+      + '<div class="ahn"><span>Collateral</span></div>'
+      + '<div class="nm">Patrick O&rsquo;Hara</div>'
+      + '<div class="rel">2&times; great-granduncle</div>'
+      + '<div class="dt">Emigrated 1873</div>'
+      + '<div class="dt">d. 1917 &middot; Forest City, PA</div>'
+      + '</div>';
+  }
+
+  /* Render chapter family units */
+  var units = document.querySelectorAll(".unit");
+  for(var ui = 0; ui < units.length; ui++){
+    var levels = units[ui].getAttribute("data-unit").split(">");
+    var uh = "";
+    for(var li = 0; li < levels.length; li++){
+      if(li > 0){
+        if(levels[li].indexOf("PATRICK") !== -1){
+          uh += '<div class="uconn-branch" aria-hidden="true"><svg viewBox="0 0 392 26" fill="none">'
+              + '<path d="M97 0 V13 H295 V26 M97 13 V26" stroke="#5b6a87" stroke-width="2"/>'
+              + '</svg></div>';
+        } else {
+          uh += '<div class="uconn" aria-hidden="true"></div>';
+        }
+      }
+      var ids = levels[li].split("+");
+      var row = "";
+      for(var ci = 0; ci < ids.length; ci++){
+        if(ids[ci] === "PATRICK"){
+          row += patrickCollateralHTML();
+        } else {
+          row += cardHTML(parseInt(ids[ci], 10));
+        }
+      }
+      uh += '<div class="urow">' + row + '</div>';
+    }
+    units[ui].innerHTML = uh;
+  }
+
+  /* ============================================================
+     2. COVER SURNAME CONSTELLATION (Verified PEOPLE surnames only)
+     ============================================================ */
+  (function buildCoverSurnames(){
+    var field = document.getElementById("surnameField");
+    if(!field) return;
+    var names = [
+      {t:"ADAMS",s:86,o:.18,x:5,y:10},
+      {t:"TREMBLE",s:82,o:.17,x:56,y:7},
+      {t:"O'HARA",s:54,o:.15,x:10,y:68},
+      {t:"FARRELL",s:52,o:.14,x:65,y:67},
+      {t:"KENNEY",s:40,o:.13,x:4,y:41},
+      {t:"NIHILL",s:38,o:.12,x:78,y:37},
+      {t:"MONAHAN",s:36,o:.12,x:28,y:84},
+      {t:"SEGRAVE",s:36,o:.11,x:53,y:86},
+      {t:"FITZGERALD",s:28,o:.11,x:20,y:25},
+      {t:"COOGAN",s:27,o:.10,x:82,y:54},
+      {t:"CLARK",s:26,o:.10,x:36,y:17},
+      {t:"BULMAN",s:25,o:.10,x:7,y:86},
+      {t:"RYAN",s:25,o:.09,x:83,y:19},
+      {t:"PAYNE",s:24,o:.09,x:39,y:5},
+      {t:"HOPKINS",s:23,o:.09,x:69,y:49},
+      {t:"MILETTE",s:23,o:.09,x:16,y:54},
+      {t:"PEPIN",s:22,o:.08,x:43,y:73},
+      {t:"MCKENNA",s:20,o:.08,x:71,y:28},
+      {t:"MCKIERNAN",s:19,o:.08,x:24,y:61},
+      {t:"MARCOUILLER",s:18,o:.07,x:55,y:26},
+      {t:"GUILMETTE",s:18,o:.07,x:78,y:78},
+      {t:"GUBBINS",s:17,o:.07,x:2,y:23},
+      {t:"MCMAHON",s:17,o:.07,x:85,y:86},
+      {t:"DILLON",s:16,o:.06,x:13,y:34},
+      {t:"DIVINE",s:16,o:.06,x:48,y:36},
+      {t:"HALEY",s:15,o:.06,x:63,y:91},
+      {t:"MURPHY",s:15,o:.06,x:86,y:6},
+      {t:"DAVIS",s:15,o:.06,x:18,y:92},
+      {t:"TREMPE",s:14,o:.06,x:57,y:58},
+      {t:"BURGESS",s:14,o:.05,x:3,y:59},
+      {t:"PAULIN",s:13,o:.05,x:42,y:93}
+    ];
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    names.forEach(function(n, i){
+      var el = document.createElement("span");
+      el.textContent = n.t;
+      el.style.left = n.x + "%";
+      el.style.top = n.y + "%";
+      el.style.fontSize = n.s + "px";
+      el.style.opacity = n.o;
+      el.style.setProperty("--dx", ((i % 3) - 1) * 18 + "px");
+      el.style.setProperty("--dy", ((i % 2) ? -14 : 12) + "px");
+      el.style.setProperty("--dur", (24 + (i % 7) * 4) + "s");
+      if(reduce) el.style.animation = "none";
+      field.appendChild(el);
+    });
+    var cover = document.querySelector(".cover-slide");
+    if(cover && !reduce){
+      cover.addEventListener("pointermove", function(e){
+        var r = cover.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        field.style.transform = "translate(" + (px * -10) + "px," + (py * -8) + "px)";
+      });
+    }
+  })();
+
+  /* ============================================================
+     3. DYNAMIC STAGGER INDEX FOR ALL .inner > *
+     ============================================================ */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  slides.forEach(function(slide){
+    var inner = slide.querySelector(".inner");
+    if(!inner) return;
+    Array.prototype.slice.call(inner.children).forEach(function(child, idx){
+      child.style.setProperty("--stagger-index", idx);
+    });
+  });
+
+  /* ============================================================
+     4. INTERACTIVE 10-GENERATION FINALE TREE
+     ============================================================ */
+  var GENNAMES = {
+    1:"The youngest generation",
+    2:"Your parents",
+    3:"Your grandparents",
+    4:"Your great-grandparents",
+    5:"Your 2\u00d7 great-grandparents",
+    6:"Your 3\u00d7 great-grandparents",
+    7:"Your 4\u00d7 great-grandparents",
+    8:"Your 5\u00d7 great-grandparents",
+    9:"Your 6\u00d7 great-grandparents",
+    10:"Your 7\u00d7 great-grandparents"
+  };
+  var MAXGEN = 10;
+  var CARDW = 188, SLOT = CARDW + 22, ROWP = 198, GUTTER = 154, PADT = 28, PADB = 26;
+  var stage = document.getElementById("treeStage");
+  var scaler = document.getElementById("treeScaler");
+  var canvas = document.getElementById("treeCanvas");
+  var sprawlStatus = document.getElementById("sprawlStatus");
+  var btnStep = document.getElementById("btnStep");
+
+  function buildNode(a){
+    if(!PEOPLE[a]) return null;
+    return {a:a, father:buildNode(a*2), mother:buildNode(a*2+1), x:0};
+  }
+  var rootNode = buildNode(1);
+  var leafCount = 0;
+  (function assignX(node){
+    if(!node) return;
+    if(!node.father && !node.mother){ node.x = leafCount++; return; }
+    assignX(node.father);
+    assignX(node.mother);
+    if(node.father && node.mother) node.x = (node.father.x + node.mother.x) / 2;
+    else node.x = (node.father || node.mother).x;
+  })(rootNode);
+
+  var posByA = {};
+  (function collect(node){
+    if(!node) return;
+    posByA[node.a] = node;
+    collect(node.father);
+    collect(node.mother);
+  })(rootNode);
+
+  var minSlot = Infinity, maxSlot = -Infinity;
+  for(var pa in posByA){
+    minSlot = Math.min(minSlot, posByA[pa].x);
+    maxSlot = Math.max(maxSlot, posByA[pa].x);
+  }
+  maxSlot = Math.max(maxSlot, posByA[1].x + 3);
+  minSlot = Math.min(minSlot, posByA[1].x - 1);
+
+  function slotX(x){ return GUTTER + (x - minSlot) * SLOT; }
+  function genY(g){ return PADT + (MAXGEN - g) * ROWP; }
+  var canvasW = slotX(maxSlot) + CARDW + 30;
+  var canvasH = PADT + (MAXGEN - 1) * ROWP + 160 + PADB;
+  canvas.style.width = canvasW + "px";
+  canvas.style.height = canvasH + "px";
+
+  var cardEls = {};
+  var treeBuilt = false;
+  function buildTreeCards(){
+    if(treeBuilt) return;
+    treeBuilt = true;
+    var h = '<svg id="treeSvg" width="' + canvasW + '" height="' + canvasH + '" viewBox="0 0 ' + canvasW + ' ' + canvasH + '" aria-hidden="true"></svg>';
+    for(var g = 1; g <= MAXGEN; g++){
+      h += '<div class="genlabel" data-gen="' + g + '" style="left:0;top:' + (genY(g) + 34) + 'px">' + GENNAMES[g] + '</div>';
+    }
+    SIBS.forEach(function(s){
+      var x = slotX(posByA[1].x + s.off);
+      h += '<div class="sibcard tcard' + (s.me ? " me" : "") + '" data-gen="1" data-key="' + s.key + '" tabindex="0" role="button" aria-label="' + esc(s.name + ", " + s.rel) + '" style="left:' + x + 'px;top:' + genY(1) + 'px">'
+        + '<div class="nm">' + esc(s.name) + '</div>'
+        + '<div class="rel">' + esc(s.rel) + '</div>'
+        + (s.dt ? '<div class="dt">' + esc(s.dt) + '</div>' : '')
+        + '</div>';
+    });
+    for(var a in posByA){
+      if(+a === 1) continue;
+      var node = posByA[a], g2 = genOf(+a);
+      var tmp = document.createElement("div");
+      tmp.innerHTML = cardHTML(+a);
+      var card = tmp.firstChild;
+      card.classList.add("tcard");
+      card.setAttribute("data-gen", g2);
+      card.setAttribute("data-key", a);
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", PEOPLE[a].n + ", " + relOf(+a));
+      card.style.left = slotX(node.x) + "px";
+      card.style.top = genY(g2) + "px";
+      h += tmp.innerHTML;
+    }
+    canvas.innerHTML = h;
+    canvas.querySelectorAll(".tcard").forEach(function(el){
+      cardEls[el.getAttribute("data-key")] = el;
+    });
+    for(var g3 = 1; g3 <= MAXGEN; g3++){
+      var els = Array.prototype.slice.call(canvas.querySelectorAll('.tcard[data-gen="' + g3 + '"]'));
+      els.sort(function(p, q){ return p.offsetLeft - q.offsetLeft; });
+      els.forEach(function(el, idx){ el.style.animationDelay = (idx * 35) + "ms"; });
+    }
+    svg = document.getElementById("treeSvg");
+    drawLines();
+  }
+
+  var svg = null;
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function centerX(el){ return el.offsetLeft + el.offsetWidth / 2; }
+
+  function elbowPath(childEls, fatherEl, motherEl){
+    var busY = null, d = "";
+    function bus(){
+      if(busY === null){
+        var ct = childEls[0].offsetTop;
+        var pb = (fatherEl || motherEl).offsetTop + (fatherEl || motherEl).offsetHeight;
+        busY = (ct + pb) / 2;
+      }
+      return busY;
+    }
+    childEls.forEach(function(c){
+      var cx = centerX(c), ct = c.offsetTop;
+      d += "M" + cx + " " + ct + " V" + bus() + " ";
+    });
+    var pts = [];
+    if(fatherEl) pts.push(fatherEl);
+    if(motherEl) pts.push(motherEl);
+    pts.forEach(function(p){
+      var px = centerX(p), pb = p.offsetTop + p.offsetHeight;
+      d += "M" + px + " " + pb + " V" + bus() + " ";
+    });
+    if(pts.length || childEls.length > 1){
+      var xs = childEls.map(centerX).concat(pts.map(centerX));
+      var mid = fatherEl && motherEl ? (centerX(fatherEl) + centerX(motherEl)) / 2 : xs[0];
+      xs.push(mid);
+      d += "M" + Math.min.apply(null, xs) + " " + bus() + " H" + Math.max.apply(null, xs) + " ";
+    }
+    return d;
+  }
+
+  var linkGroups = {};
+  var allPaths = [];
+  function drawLines(){
+    if(!svg) return;
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    linkGroups = {};
+    allPaths = [];
+    function addLink(parentGen, d, childKey, fatherKey, motherKey){
+      if(!d) return;
+      var p = document.createElementNS(SVGNS, "path");
+      p.setAttribute("d", d);
+      p.setAttribute("pathLength", "1");
+      p.dataset.child = childKey || "";
+      p.dataset.father = fatherKey || "";
+      p.dataset.mother = motherKey || "";
+      p.dataset.pgen = String(parentGen);
+      svg.appendChild(p);
+      (linkGroups[parentGen] = linkGroups[parentGen] || []).push(p);
+      allPaths.push(p);
+    }
+    var sibEls = SIBS.map(function(s){ return cardEls[s.key]; });
+    addLink(2, elbowPath(sibEls, cardEls["2"], cardEls["3"]), "1", "2", "3");
+    for(var a in posByA){
+      var n = +a;
+      if(n === 1) continue;
+      var fk = String(n * 2), mk = String(n * 2 + 1);
+      var f = cardEls[fk], m = cardEls[mk];
+      if(!f && !m) continue;
+      addLink(genOf(n) + 1, elbowPath([cardEls[String(n)]], f || null, m || null), String(n), f ? fk : "", m ? mk : "");
+    }
+  }
+  var viewScale = 1, viewTX = 0, viewTY = 0, userMoved = false;
+  function visibleBBox(uptoGen){
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    canvas.querySelectorAll(".tcard").forEach(function(el){
+      if(+el.getAttribute("data-gen") > uptoGen) return;
+      minX = Math.min(minX, el.offsetLeft);
+      maxX = Math.max(maxX, el.offsetLeft + el.offsetWidth);
+      minY = Math.min(minY, el.offsetTop);
+      maxY = Math.max(maxY, el.offsetTop + el.offsetHeight);
+    });
+    return {minX:minX, maxX:maxX, minY:minY, maxY:maxY, w:maxX - minX, h:maxY - minY, cx:(minX + maxX) / 2, cy:(minY + maxY) / 2};
+  }
+
+  function applyTransform(anim){
+    if(!anim) stage.classList.add("noanim"); else stage.classList.remove("noanim");
+    scaler.style.transform = "translate(" + viewTX + "px," + viewTY + "px) scale(" + viewScale + ")";
+    if(!anim) requestAnimationFrame(function(){ stage.classList.remove("noanim"); });
+  }
+
+  function fitFullTree(uptoGen){
+    var availW = stage.clientWidth || 900;
+    var availH = stage.clientHeight || 540;
+    var bb = visibleBBox(uptoGen || MAXGEN);
+    if(!isFinite(bb.w) || bb.w <= 0) return;
+    var fullMinX = Math.min(0, bb.minX - 18);
+    var fullW = (bb.maxX + 24) - fullMinX;
+    var fullH = bb.h + 44;
+    var s = Math.min((availW - 24) / fullW, (availH - 24) / fullH);
+    s = Math.max(0.06, Math.min(1.0, s));
+    viewScale = s;
+    viewTX = (availW - fullW * s) / 2 - fullMinX * s;
+    viewTY = (availH - fullH * s) / 2 - (bb.minY - 22) * s;
+    applyTransform(true);
+  }
+
+  function resetToYoungest(){
+    var availW = stage.clientWidth || 900;
+    var availH = stage.clientHeight || 540;
+    var bb = visibleBBox(Math.min(sprawlIdx + 1, 3));
+    if(!isFinite(bb.w) || bb.w <= 0) return;
+    var fitScale = Math.min((availW - 40) / (bb.w + 20), (availH - 40) / (bb.h + 20));
+    var s = Math.max(0.42, Math.min(0.95, fitScale));
+    viewScale = s;
+    viewTX = availW / 2 - bb.cx * s;
+    viewTY = availH / 2 - bb.cy * s;
+    applyTransform(true);
+  }
+
+  function panToCard(el){
+    if(!el) return;
+    var availW = stage.clientWidth || 900;
+    var availH = stage.clientHeight || 540;
+    var targetScale = Math.max(viewScale, availW < 640 ? 0.72 : 0.88);
+    targetScale = Math.min(1.25, targetScale);
+    var cx = el.offsetLeft + el.offsetWidth / 2;
+    var cy = el.offsetTop + el.offsetHeight / 2;
+    viewScale = targetScale;
+    viewTX = availW / 2 - cx * targetScale;
+    viewTY = availH / 2 - cy * targetScale;
+    userMoved = true;
+    applyTransform(true);
+  }
+
+  function zoomBy(factor){
+    userMoved = true;
+    var availW = stage.clientWidth || 900;
+    var availH = stage.clientHeight || 540;
+    var mx = availW / 2, my = availH / 2;
+    var wx = (mx - viewTX) / viewScale, wy = (my - viewTY) / viewScale;
+    var ns = Math.max(0.06, Math.min(2.2, viewScale * factor));
+    viewScale = ns;
+    viewTX = mx - wx * ns;
+    viewTY = my - wy * ns;
+    applyTransform(true);
+  }
+
+  function frameGeneration(uptoGen, force){
+    if(userMoved && !force) return;
+    if(uptoGen >= MAXGEN){ fitFullTree(MAXGEN); return; }
+    var availW = stage.clientWidth || 900;
+    var availH = stage.clientHeight || 540;
+    var bb = visibleBBox(uptoGen);
+    if(!isFinite(bb.w)) return;
+    var fitScale = Math.min((availW - 36) / (bb.w + 30), (availH - 36) / (bb.h + 30));
+    var s = Math.max(0.28, Math.min(0.96, fitScale));
+    viewScale = s;
+    var focusY = uptoGen <= 3 ? bb.cy : (bb.minY + bb.h * 0.36);
+    viewTX = availW / 2 - bb.cx * s;
+    viewTY = availH / 2 - focusY * s;
+    applyTransform(true);
+  }
+
+  /* Branch & Surname Filtering */
+  var activeBranch = "all";
+  var activeSearch = "";
+
+  function ancestorBranches(a){
+    var branches = ["all"];
+    if(a === 1) return ["all", "adams", "ohara", "tremble", "farrell"];
+    var bin = a.toString(2);
+    if(a === 2) return ["all", "adams", "ohara"];
+    if(a === 3) return ["all", "tremble", "farrell"];
+    if(bin.indexOf("100") === 0){
+      branches.push("adams");
+      if(a === 17 || a === 34 || a === 35) branches.push("ohara");
+    } else if(bin.indexOf("101") === 0){
+      branches.push("ohara");
+    } else if(bin.indexOf("110") === 0){
+      branches.push("tremble");
+    } else if(bin.indexOf("111") === 0){
+      branches.push("farrell");
+    }
+    return branches;
+  }
+
+  function applyTreeFilters(){
+    var q = activeSearch.trim().toLowerCase();
+    var hasFilter = (activeBranch !== "all") || q.length > 0;
+    if(hasFilter && sprawlIdx < MAXGEN - 1){
+      sprawlStop();
+      sprawlShow(MAXGEN - 1, true);
+    }
+    var matchedKeys = {};
+    var firstMatchEl = null;
+    var matchCount = 0;
+
+    canvas.querySelectorAll(".tcard").forEach(function(el){
+      var key = el.getAttribute("data-key");
+      var isSib = key.indexOf("sib") === 0;
+      var a = isSib ? 1 : parseInt(key, 10);
+      var nameText = isSib ? (SIBS[parseInt(key.slice(3), 10)].name) : (PEOPLE[a] ? PEOPLE[a].n + " " + PEOPLE[a].b + " " + PEOPLE[a].d : "");
+      var branchOk = (activeBranch === "all") || (ancestorBranches(a).indexOf(activeBranch) !== -1);
+      var searchOk = !q || (nameText.toLowerCase().indexOf(q) !== -1);
+      var match = branchOk && searchOk;
+
+      el.classList.toggle("dimmed", hasFilter && !match);
+      el.classList.toggle("highlighted", q.length > 0 && match);
+      if(match){
+        matchedKeys[isSib ? "1" : key] = true;
+        if(q.length > 0 || activeBranch !== "all"){
+          matchCount++;
+          if(!firstMatchEl) firstMatchEl = el;
+        }
+      }
+    });
+
+    allPaths.forEach(function(p){
+      if(!hasFilter){
+        p.classList.remove("dimmed");
+      } else {
+        var keep = matchedKeys[p.dataset.child] && (matchedKeys[p.dataset.father] || matchedKeys[p.dataset.mother]);
+        p.classList.toggle("dimmed", !keep);
+      }
+    });
+
+    var countEl = document.getElementById("searchCount");
+    if(q.length > 0){
+      countEl.textContent = matchCount === 0 ? "No matches" : matchCount + (matchCount === 1 ? " match" : " matches");
+      if(firstMatchEl) panToCard(firstMatchEl);
+    } else {
+      countEl.textContent = "";
+    }
+  }
+
+  document.getElementById("branchPills").addEventListener("click", function(e){
+    var btn = e.target.closest(".branch-pill");
+    if(!btn) return;
+    activeBranch = btn.getAttribute("data-branch");
+    document.querySelectorAll(".branch-pill").forEach(function(b){ b.classList.toggle("active", b === btn); });
+    applyTreeFilters();
+    if(activeBranch === "all" && !activeSearch.trim()){ fitFullTree(sprawlIdx + 1); }
+  });
+
+  var searchInput = document.getElementById("treeSearch");
+  var searchClear = document.getElementById("searchClear");
+  searchInput.addEventListener("input", function(){
+    activeSearch = searchInput.value;
+    searchClear.classList.toggle("show", activeSearch.length > 0);
+    applyTreeFilters();
+  });
+  searchClear.addEventListener("click", function(){
+    searchInput.value = "";
+    activeSearch = "";
+    searchClear.classList.remove("show");
+    applyTreeFilters();
+    searchInput.focus();
+  });
+
+  var sprawlIdx = 0, sprawlTimer = null;
+  function sprawlShow(n, skipFrame){
+    if(!treeBuilt) buildTreeCards();
+    var prevUpto = sprawlIdx + 1;
+    sprawlIdx = Math.max(0, Math.min(MAXGEN - 1, n));
+    var upto = sprawlIdx + 1;
+
+    canvas.querySelectorAll(".tcard").forEach(function(el){
+      el.classList.toggle("on", +el.getAttribute("data-gen") <= upto);
+    });
+    canvas.querySelectorAll(".genlabel").forEach(function(el){
+      el.classList.toggle("on", +el.getAttribute("data-gen") <= upto);
+    });
+
+    for(var pg in linkGroups){
+      var pgNum = +pg;
+      linkGroups[pg].forEach(function(p){
+        if(pgNum <= upto){
+          if(pgNum < upto || pgNum <= prevUpto){
+            p.classList.remove("on");
+            p.classList.add("done");
+          } else {
+            p.classList.remove("done");
+            p.classList.add("on");
+          }
+        } else {
+          p.classList.remove("on", "done");
+        }
+      });
+    }
+
+    sprawlStatus.textContent = sprawlIdx >= MAXGEN - 1
+      ? "All 10 generations revealed \u00b7 85 direct ancestors"
+      : GENNAMES[upto] + " \u00b7 Gen " + upto + " of " + MAXGEN;
+    btnStep.disabled = sprawlIdx >= MAXGEN - 1;
+    btnStep.textContent = sprawlIdx >= MAXGEN - 1 ? "Full tree \u2713" : "Next generation \u2192";
+
+    if(!skipFrame){ frameGeneration(upto, false); }
+  }
+
+  function sprawlStop(){ if(sprawlTimer){ clearInterval(sprawlTimer); sprawlTimer = null; } }
+  function sprawlPlay(){
+    sprawlStop();
+    userMoved = false;
+    sprawlShow(0);
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reduce){ sprawlShow(MAXGEN - 1); return; }
+    sprawlTimer = setInterval(function(){
+      if(sprawlIdx >= MAXGEN - 1){ sprawlStop(); return; }
+      sprawlShow(sprawlIdx + 1);
+    }, 1350);
+  }
+
+  document.getElementById("btnReplay").addEventListener("click", function(){ sprawlPlay(); });
+  btnStep.addEventListener("click", function(){ sprawlStop(); sprawlShow(sprawlIdx + 1); });
+  document.getElementById("btnFitAll").addEventListener("click", function(){ sprawlStop(); userMoved = true; fitFullTree(sprawlIdx + 1); });
+  document.getElementById("btnResetYoungest").addEventListener("click", function(){ sprawlStop(); userMoved = true; resetToYoungest(); });
+  document.getElementById("btnZoomIn").addEventListener("click", function(){ zoomBy(1.25); });
+  document.getElementById("btnZoomOut").addEventListener("click", function(){ zoomBy(0.8); });
+
+  var pointers = new Map(), dragState = null, pinchState = null, vel = {x:0, y:0}, inertiaTimer = null;
+  function stopInertia(){ if(inertiaTimer){ cancelAnimationFrame(inertiaTimer); inertiaTimer = null; } }
+  function startInertia(){
+    stopInertia();
+    var last = performance.now();
+    function step(now){
+      var dt = Math.min(32, now - last); last = now;
+      if(Math.abs(vel.x) < 0.03 && Math.abs(vel.y) < 0.03) return;
+      viewTX += vel.x * dt / 16;
+      viewTY += vel.y * dt / 16;
+      vel.x *= 0.91; vel.y *= 0.91;
+      applyTransform(false);
+      inertiaTimer = requestAnimationFrame(step);
+    }
+    inertiaTimer = requestAnimationFrame(step);
+  }
+
+  stage.addEventListener("pointerdown", function(e){
+    stopInertia();
+    try{ stage.setPointerCapture(e.pointerId); }catch(err){}
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    userMoved = true;
+    if(pointers.size === 1){
+      dragState = {
+        x:e.clientX, y:e.clientY, tx:viewTX, ty:viewTY,
+        dist:0, lastX:e.clientX, lastY:e.clientY, lastT:performance.now(),
+        targetCard: e.target.closest(".tcard")
+      };
+      vel = {x:0, y:0};
+    } else if(pointers.size === 2){
+      var pts = Array.from(pointers.values());
+      pinchState = {
+        d:Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+        s:viewScale, cx:(pts[0].x + pts[1].x) / 2, cy:(pts[0].y + pts[1].y) / 2,
+        tx:viewTX, ty:viewTY
+      };
+      dragState = null;
+    }
+    stage.classList.add("dragging");
+  });
+
+  stage.addEventListener("pointermove", function(e){
+    if(!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if(pinchState && pointers.size === 2){
+      var pts = Array.from(pointers.values());
+      var nd = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      var ns = Math.max(0.06, Math.min(2.2, pinchState.s * (nd / Math.max(1, pinchState.d))));
+      var rect = stage.getBoundingClientRect();
+      var mx = (pts[0].x + pts[1].x) / 2 - rect.left, my = (pts[0].y + pts[1].y) / 2 - rect.top;
+      var ox = pinchState.cx - rect.left, oy = pinchState.cy - rect.top;
+      var wx = (ox - pinchState.tx) / pinchState.s, wy = (oy - pinchState.ty) / pinchState.s;
+      viewScale = ns; viewTX = mx - wx * ns; viewTY = my - wy * ns;
+      applyTransform(false);
+      return;
+    }
+    if(dragState){
+      var dx = e.clientX - dragState.x, dy = e.clientY - dragState.y;
+      dragState.dist = Math.max(dragState.dist, Math.hypot(dx, dy));
+      var now = performance.now(), dt = Math.max(1, now - dragState.lastT);
+      vel.x = (e.clientX - dragState.lastX) / dt * 16;
+      vel.y = (e.clientY - dragState.lastY) / dt * 16;
+      dragState.lastX = e.clientX; dragState.lastY = e.clientY; dragState.lastT = now;
+      viewTX = dragState.tx + dx;
+      viewTY = dragState.ty + dy;
+      applyTransform(false);
+    }
+  });
+
+  function endPointer(e){
+    var ds = dragState;
+    pointers.delete(e.pointerId);
+    if(pointers.size < 2) pinchState = null;
+    if(pointers.size === 0){
+      stage.classList.remove("dragging");
+      if(ds && ds.dist < 6 && ds.targetCard){
+        openInspector(ds.targetCard.getAttribute("data-key"));
+      } else if(ds && ds.dist >= 6){
+        startInertia();
+      }
+      dragState = null;
+    }
+  }
+  stage.addEventListener("pointerup", endPointer);
+  stage.addEventListener("pointercancel", endPointer);
+
+  canvas.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){
+      var card = e.target.closest(".tcard");
+      if(card){ e.preventDefault(); openInspector(card.getAttribute("data-key")); }
+    }
+  });
+
+  stage.addEventListener("wheel", function(e){
+    e.preventDefault();
+    userMoved = true;
+    var rect = stage.getBoundingClientRect();
+    var mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    var wx = (mx - viewTX) / viewScale, wy = (my - viewTY) / viewScale;
+    var ns = Math.max(0.06, Math.min(2.2, viewScale * (e.deltaY < 0 ? 1.1 : 0.91)));
+    viewScale = ns;
+    viewTX = mx - wx * ns;
+    viewTY = my - wy * ns;
+    applyTransform(false);
+  }, {passive:false});
+
+  var resizeT = null;
+  window.addEventListener("resize", function(){
+    if(!treeBuilt || !slides[slides.length - 1].classList.contains("active")) return;
+    clearTimeout(resizeT);
+    resizeT = setTimeout(function(){
+      drawLines();
+      var upto = sprawlIdx + 1;
+      for(var pg in linkGroups){
+        var on = +pg <= upto;
+        linkGroups[pg].forEach(function(p){
+          p.classList.remove("on");
+          p.classList.toggle("done", on);
+        });
+      }
+      applyTreeFilters();
+      if(!userMoved) frameGeneration(upto, false);
+    }, 180);
+  });
+
+  /* Tree builds lazily when Chapter 20 is opened to keep mobile memory tiny */
+
+  /* ============================================================
+     5. MODALS & DRAWERS
+     ============================================================ */
+  var overlay = document.getElementById("overlay");
+  var poemModal = document.getElementById("poemModal");
+  var chaptersDrawer = document.getElementById("chaptersDrawer");
+  var inspectorDrawer = document.getElementById("inspectorDrawer");
+  var inspectorBody = document.getElementById("inspectorBody");
+
+  function anyOverlayOpen(){
+    return poemModal.classList.contains("open")
+      || chaptersDrawer.classList.contains("open")
+      || inspectorDrawer.classList.contains("open");
+  }
+
+  function closeAllOverlays(){
+    poemModal.classList.remove("open"); poemModal.setAttribute("aria-hidden", "true");
+    chaptersDrawer.classList.remove("open"); chaptersDrawer.setAttribute("aria-hidden", "true");
+    inspectorDrawer.classList.remove("open"); inspectorDrawer.setAttribute("aria-hidden", "true");
+    overlay.classList.remove("open"); overlay.setAttribute("aria-hidden", "true");
+    canvas.querySelectorAll(".selected-node").forEach(function(el){ el.classList.remove("selected-node"); });
+  }
+
+  function openPoemModal(){
+    closeAllOverlays();
+    overlay.classList.add("open"); overlay.setAttribute("aria-hidden", "false");
+    poemModal.classList.add("open"); poemModal.setAttribute("aria-hidden", "false");
+    document.getElementById("btnClosePoem").focus();
+  }
+
+  function openChaptersDrawer(){
+    closeAllOverlays();
+    overlay.classList.add("open"); overlay.setAttribute("aria-hidden", "false");
+    chaptersDrawer.classList.add("open"); chaptersDrawer.setAttribute("aria-hidden", "false");
+    document.getElementById("btnCloseChapters").focus();
+  }
+
+  function openInspector(key){
+    var isSib = key.indexOf("sib") === 0;
+    var sibObj = isSib ? SIBS[parseInt(key.slice(3), 10)] : null;
+    var a = isSib ? (sibObj && sibObj.ahn ? sibObj.ahn : null) : parseInt(key, 10);
+    var p = a ? PEOPLE[a] : null;
+    if(!p && !sibObj) return;
+
+    closeAllOverlays();
+    var targetEl = cardEls[key];
+    if(targetEl) targetEl.classList.add("selected-node");
+
+    var name = p ? p.n : sibObj.name;
+    var rel = p ? relOf(a) : sibObj.rel;
+    var badge = p ? ("Ahnentafel No. " + a + " \u00b7 Generation " + genOf(a)) : "Youngest Generation \u00b7 Sibling";
+    var birth = p && p.b ? fmtDate(p.b) : (sibObj && sibObj.dt ? sibObj.dt.replace(/^b\.\s*/,"") : "Not yet recorded");
+    var death = p && p.d ? fmtDate(p.d) : (isSib || a === 1 || a === 2 || a === 3 ? "Living" : "Not yet recorded");
+
+    var html = '<span class="insp-badge">' + esc(badge) + '</span>'
+      + '<h4 class="insp-name" id="inspName">' + esc(name) + '</h4>'
+      + '<p class="insp-rel">' + esc(rel) + '</p>'
+      + '<div class="insp-box">'
+      + '<div class="insp-row"><label>Born</label><span>' + esc(birth) + '</span></div>'
+      + '<div class="insp-row"><label>Died</label><span>' + esc(death) + '</span></div>'
+      + '</div>';
+
+    var fKey = isSib ? "2" : String(a * 2);
+    var mKey = isSib ? "3" : String(a * 2 + 1);
+    var hasF = !!PEOPLE[fKey], hasM = !!PEOPLE[mKey];
+    if(hasF || hasM){
+      html += '<div class="insp-sec-title">Parents</div><div class="insp-chips">';
+      if(hasF) html += '<button type="button" class="insp-chip" data-jump-key="' + fKey + '"><div><b>' + esc(PEOPLE[fKey].n) + '</b><small>Father \u00b7 No. ' + fKey + '</small></div><span>\u2192</span></button>';
+      if(hasM) html += '<button type="button" class="insp-chip" data-jump-key="' + mKey + '"><div><b>' + esc(PEOPLE[mKey].n) + '</b><small>Mother \u00b7 No. ' + mKey + '</small></div><span>\u2192</span></button>';
+      html += '</div>';
+    }
+
+    if(!isSib && a >= 2){
+      var cNum = Math.floor(a / 2);
+      var cKey = cNum === 1 ? "sib1" : String(cNum);
+      var cName = PEOPLE[cNum] ? PEOPLE[cNum].n : "";
+      if(cName){
+        html += '<div class="insp-sec-title">Child in Direct Line</div><div class="insp-chips">'
+          + '<button type="button" class="insp-chip" data-jump-key="' + cKey + '"><div><b>' + esc(cName) + '</b><small>' + esc(relOf(cNum)) + ' \u00b7 No. ' + cNum + '</small></div><span>\u2192</span></button>'
+          + '</div>';
+      }
+    }
+
+    var chapIdx = (a && CHAPTER_FOR_AHN[a] !== undefined) ? CHAPTER_FOR_AHN[a] : (isSib ? 1 : undefined);
+    if(chapIdx !== undefined && slides[chapIdx]){
+      var chapTitle = slides[chapIdx].getAttribute("data-title");
+      html += '<button type="button" class="insp-chapter-btn" data-jump-chapter="' + chapIdx + '">Jump to Chapter ' + (chapIdx + 1) + ': ' + esc(chapTitle) + ' \u2192</button>';
+    }
+
+    inspectorBody.innerHTML = html;
+    overlay.classList.add("open"); overlay.setAttribute("aria-hidden", "false");
+    inspectorDrawer.classList.add("open"); inspectorDrawer.setAttribute("aria-hidden", "false");
+    document.getElementById("btnCloseInspector").focus();
+  }
+
+  inspectorBody.addEventListener("click", function(e){
+    var jumpNode = e.target.closest("[data-jump-key]");
+    if(jumpNode){
+      var targetKey = jumpNode.getAttribute("data-jump-key");
+      var targetEl = cardEls[targetKey];
+      if(targetEl){
+        var reqGen = +targetEl.getAttribute("data-gen");
+        if(reqGen > sprawlIdx + 1){ sprawlStop(); sprawlShow(reqGen - 1, true); }
+        panToCard(targetEl);
+        openInspector(targetKey);
+      }
+      return;
+    }
+    var jumpChap = e.target.closest("[data-jump-chapter]");
+    if(jumpChap){
+      var idx = parseInt(jumpChap.getAttribute("data-jump-chapter"), 10);
+      closeAllOverlays();
+      show(idx);
+    }
+  });
+
+  document.getElementById("btnOpenPoem").addEventListener("click", openPoemModal);
+  document.getElementById("btnClosePoem").addEventListener("click", closeAllOverlays);
+  document.getElementById("btnChapters").addEventListener("click", openChaptersDrawer);
+  document.getElementById("btnCounter").addEventListener("click", openChaptersDrawer);
+  document.getElementById("btnCloseChapters").addEventListener("click", closeAllOverlays);
+  document.getElementById("btnCloseInspector").addEventListener("click", closeAllOverlays);
+  overlay.addEventListener("click", closeAllOverlays);
+
+  /* ============================================================
+     6. DECK NAVIGATION, DIRECTIONAL + SOMBER TRANSITIONS & STATS
+     ============================================================ */
+  var progress = document.getElementById("progress");
+  var chapList = document.getElementById("chapList");
+  var btnPrev = document.getElementById("btnPrev");
+  var btnNext = document.getElementById("btnNext");
+  var counterNum = document.getElementById("counterNum");
+  var counterTotal = document.getElementById("counterTotal");
+  var slidelabel = document.getElementById("slidelabel");
+
+  var cur = -1, counted = false, transitionTimer = null;
+
+  counterTotal.textContent = slides.length;
+  var progHTML = "", chapHTML = "";
+  slides.forEach(function(sl, i){
+    var title = sl.getAttribute("data-title") || ("Chapter " + (i + 1));
+    var meta = sl.getAttribute("data-meta") || "";
+    progHTML += '<button type="button" class="prog-seg" data-idx="' + i + '" aria-label="Go to chapter ' + (i + 1) + ': ' + esc(title) + '">'
+              + '<span class="prog-tip">' + (i + 1) + '. ' + esc(title) + '</span></button>';
+    chapHTML += '<li><button type="button" class="chap-item" data-idx="' + i + '">'
+              + '<span class="chap-num">' + (i + 1) + '</span>'
+              + '<span class="chap-meta"><b>' + esc(title) + '</b><span>' + esc(meta) + '</span></span>'
+              + '</button></li>';
+  });
+  progress.innerHTML = progHTML;
+  chapList.innerHTML = chapHTML;
+
+  var segBtns = Array.prototype.slice.call(progress.querySelectorAll(".prog-seg"));
+  var chapBtns = Array.prototype.slice.call(chapList.querySelectorAll(".chap-item"));
+
+  progress.addEventListener("click", function(e){
+    var btn = e.target.closest(".prog-seg");
+    if(btn) show(parseInt(btn.getAttribute("data-idx"), 10));
+  });
+  chapList.addEventListener("click", function(e){
+    var btn = e.target.closest(".chap-item");
+    if(btn){
+      var idx = parseInt(btn.getAttribute("data-idx"), 10);
+      closeAllOverlays();
+      show(idx);
+    }
+  });
+
+  function countUpFinale(){
+    if(counted) return;
+    counted = true;
+    var els = document.querySelectorAll(".finale .count");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    els.forEach(function(el){
+      var to = parseInt(el.getAttribute("data-to"), 10);
+      if(reduce){ el.textContent = to; return; }
+      var t0 = null;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min((ts - t0) / 1100, 1);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function updateTheme(slide){
+    var root = document.documentElement;
+    root.style.setProperty("--acc", slide.getAttribute("data-acc") || "#c9a45c");
+    root.style.setProperty("--wash-a", slide.getAttribute("data-wash-a") || "rgba(201,164,92,.14)");
+    root.style.setProperty("--wash-b", slide.getAttribute("data-wash-b") || "rgba(79,168,160,.07)");
+  }
+
+  function show(targetIdx){
+    var next = Math.max(0, Math.min(slides.length - 1, targetIdx));
+    if(next === cur) return;
+
+    var prev = cur;
+    var prevSlide = prev >= 0 ? slides[prev] : null;
+    var nextSlide = slides[next];
+    var dir = prev < 0 ? 0 : (next > prev ? 1 : -1);
+    var isSomber = (nextSlide.getAttribute("data-tone") === "somber")
+      || (prevSlide && prevSlide.getAttribute("data-tone") === "somber");
+
+    if(transitionTimer){
+      clearTimeout(transitionTimer);
+      transitionTimer = null;
+      slides.forEach(function(s){
+        s.classList.remove("exiting", "anim-dir", "anim-somber", "enter-fwd", "enter-bwd", "exit-fwd", "exit-bwd", "enter-somber", "exit-somber");
+      });
+    }
+
+    cur = next;
+    updateTheme(nextSlide);
+
+    if(!prevSlide){
+      nextSlide.classList.add("active");
+      nextSlide.scrollTop = 0;
+      nextSlide.setAttribute("aria-hidden", "false");
+      slides.forEach(function(s, idx){
+        if(idx !== next){
+          s.classList.remove("active");
+          s.setAttribute("aria-hidden", "true");
+        }
+      });
+    } else {
+      prevSlide.classList.remove("active");
+      prevSlide.classList.add("exiting");
+      prevSlide.setAttribute("aria-hidden", "true");
+
+      nextSlide.classList.add(isSomber ? "enter-somber" : (dir >= 0 ? "enter-fwd" : "enter-bwd"));
+      nextSlide.classList.add("active");
+      nextSlide.scrollTop = 0;
+      nextSlide.setAttribute("aria-hidden", "false");
+
+      void nextSlide.offsetWidth;
+
+      var animCls = isSomber ? "anim-somber" : "anim-dir";
+      prevSlide.classList.add(animCls, isSomber ? "exit-somber" : (dir >= 0 ? "exit-fwd" : "exit-bwd"));
+      nextSlide.classList.add(animCls);
+      nextSlide.classList.remove("enter-fwd", "enter-bwd", "enter-somber");
+
+      transitionTimer = setTimeout(function(){
+        prevSlide.classList.remove("exiting", "anim-dir", "anim-somber", "exit-fwd", "exit-bwd", "exit-somber");
+        nextSlide.classList.remove("anim-dir", "anim-somber");
+        transitionTimer = null;
+      }, isSomber ? 760 : 520);
+    }
+
+    segBtns.forEach(function(b, idx){
+      b.classList.toggle("passed", idx < cur);
+      b.classList.toggle("current", idx === cur);
+      b.setAttribute("aria-current", idx === cur ? "step" : "false");
+    });
+    chapBtns.forEach(function(b, idx){ b.classList.toggle("active", idx === cur); });
+    counterNum.textContent = cur + 1;
+    slidelabel.textContent = "Chapter " + (cur + 1) + " of " + slides.length + " \u00b7 " + nextSlide.getAttribute("data-title");
+    btnPrev.disabled = (cur === 0);
+    btnNext.textContent = (cur === slides.length - 1) ? "\u21ba Start again" : "Next \u2192";
+
+    try {
+      if(window.history && window.history.replaceState){
+        window.history.replaceState(null, "", "#ch-" + (cur + 1));
+      }
+    } catch(e){}
+    if(window.__renderSlideMap){ window.__renderSlideMap(nextSlide); }
+
+    if(nextSlide.classList.contains("finale")){
+      buildTreeCards();
+      countUpFinale();
+      setTimeout(function(){ sprawlPlay(); }, 220);
+    } else {
+      sprawlStop();
+    }
+  }
+
+  document.getElementById("btnBegin").addEventListener("click", function(){ show(1); });
+  btnPrev.addEventListener("click", function(){ show(cur - 1); });
+  btnNext.addEventListener("click", function(){ show(cur === slides.length - 1 ? 0 : cur + 1); });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if(anyOverlayOpen()){ e.preventDefault(); closeAllOverlays(); }
+      return;
+    }
+    if(anyOverlayOpen()) return;
+    var tag = document.activeElement ? document.activeElement.tagName : "";
+    if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+    if(e.key === "ArrowRight"){
+      if(cur < slides.length - 1) show(cur + 1);
+    } else if(e.key === "ArrowLeft"){
+      if(cur > 0) show(cur - 1);
+    } else if(e.key === " " || e.code === "Space"){
+      var isBtn = tag === "BUTTON" || (document.activeElement && document.activeElement.getAttribute("role") === "button");
+      if(isBtn) return;
+      e.preventDefault();
+      if(cur < slides.length - 1) show(cur + 1);
+    }
+  });
+
+  var touchStartX = null, touchStartY = null, touchIgnore = false;
+  var slidesEl = document.getElementById("slides");
+  slidesEl.addEventListener("touchstart", function(e){
+    if(anyOverlayOpen() || e.target.closest("#treeStage")){ touchIgnore = true; return; }
+    touchIgnore = false;
+    touchStartX = e.changedTouches[0].clientX;
+    touchStartY = e.changedTouches[0].clientY;
+  }, {passive:true});
+
+  slidesEl.addEventListener("touchend", function(e){
+    if(touchIgnore || touchStartX === null) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    var dy = e.changedTouches[0].clientY - touchStartY;
+    touchStartX = null; touchStartY = null;
+    if(Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      if(dx < 0 && cur < slides.length - 1) show(cur + 1);
+      else if(dx > 0 && cur > 0) show(cur - 1);
+    }
+  }, {passive:true});
+
+  var initIdx = 0;
+  try {
+    var hm = (window.location.hash || "").match(/^#ch-(\d+)$/);
+    if(hm){
+      var parsed = parseInt(hm[1], 10) - 1;
+      if(parsed >= 0 && parsed < slides.length) initIdx = parsed;
+    }
+  } catch(e){}
+  show(initIdx);
+  window.addEventListener("hashchange", function(){
+    try {
+      var m = (window.location.hash || "").match(/^#ch-(\d+)$/);
+      if(m){
+        var idx = parseInt(m[1], 10) - 1;
+        if(idx >= 0 && idx < slides.length && idx !== cur) show(idx);
+      }
+    } catch(e){}
+  });
+})();
+
+  /* =========================================================================
+     INTERACTIVE NORTH ATLANTIC MIGRATION ATLAS (D3 v7 + Natural Earth 50m)
+     ========================================================================= */
+  (function initMigrationAtlas(){
+    var svgEl = document.getElementById("atlasSvg");
+    var stageEl = document.getElementById("atlasStage");
+    var tipEl = document.getElementById("atlasTooltip");
+    var statusEl = document.getElementById("atlasStatus");
+    if(!svgEl || typeof d3 === "undefined" || typeof topojson === "undefined"){
+      if(statusEl) statusEl.textContent = "Map library unavailable offline.";
+      return;
+    }
+
+    var W = 920, H = 518;
+    var currentView = "atlantic";
+    var highlightKey = null;
+    var worldCountries = null;
+
+    /* Verified real coordinates [lng, lat] */
+    var PLACES = {
+      limerick:    { name:"Co. Limerick",   sub:"Skehanagh & Cahermoyle · Adams & O’Hara", coords:[-8.630, 52.668], group:"ireland", dx:-10, dy:14, anchor:"end" },
+      tipperary:   { name:"Co. Tipperary",  sub:"Emly · Fitzgerald & Ryan",                coords:[-8.155, 52.476], group:"ireland", dx:10,  dy:14, anchor:"start" },
+      clare:       { name:"Co. Clare",      sub:"Ballycar · Nihill & Ryan",                coords:[-8.989, 52.847], group:"ireland", dx:-10, dy:-6, anchor:"end" },
+      sligo:       { name:"Co. Sligo",      sub:"Elphin / Sligo · Kenney",                 coords:[-8.476, 54.277], group:"ireland", dx:-10, dy:-6, anchor:"end" },
+      cork:        { name:"Co. Cork",       sub:"Glanworth · Bulman & O’Hara",             coords:[-8.486, 51.897], group:"ireland", dx:0,   dy:18, anchor:"middle" },
+      kildare:     { name:"Co. Kildare",    sub:"Leixlip · Coogan",                        coords:[-6.503, 53.364], group:"ireland", dx:10,  dy:4,  anchor:"start" },
+      antrim:      { name:"Co. Antrim",     sub:"Ballymena · Coogan & Burgess",            coords:[-6.280, 54.865], group:"ireland", dx:10,  dy:-8, anchor:"start" },
+      yorkshire:   { name:"Yorkshire",      sub:"Barnsley · Michael Segrave",              coords:[-1.481, 53.553], group:"england", dx:10,  dy:-6, anchor:"start" },
+      lancashire:  { name:"Lancashire",     sub:"Wigan · Monaghan & Segrave",              coords:[-2.631, 53.544], group:"england", dx:10,  dy:15, anchor:"start" },
+      maskinonge:  { name:"Maskinongé, QC", sub:"Saint-Léon & Yamachiche · Trempe & Millette", coords:[-73.016, 46.228], group:"quebec", dx:12, dy:-6, anchor:"start" },
+      springfield: { name:"Springfield, MA",sub:"Where Jerry met Maggie · Kenney & Tremble", coords:[-72.590, 42.101], group:"dest", dx:12, dy:12, anchor:"start" },
+      chicopee:    { name:"Chicopee, MA",   sub:"Pierre Trempe → Tremble",                 coords:[-72.608, 42.149], group:"dest", dx:12, dy:-8, anchor:"start" },
+      greenfield:  { name:"Greenfield, MA", sub:"Richard O’Hara & Ellen Bulman (1847)",    coords:[-72.600, 42.583], group:"dest", dx:12, dy:-8, anchor:"start" },
+      pittsfield:  { name:"Pittsfield, MA", sub:"Coogan, Payne, Clark & Farrell",          coords:[-73.245, 42.450], group:"dest", dx:-12, dy:-4, anchor:"end" },
+      torrington:  { name:"Torrington, CT", sub:"Michael John Adams & Anna Fitzgerald",    coords:[-73.121, 41.801], group:"dest", dx:-12, dy:14, anchor:"end" }
+    };
+
+    var ROUTES = [
+      { id:"cork",       from:"cork",       to:"greenfield",  color:"#4fa8a0", label:"1847 · Cork → Greenfield" },
+      { id:"sligo",      from:"sligo",      to:"springfield", color:"#4fa8a0", label:"1903 · Sligo → Springfield" },
+      { id:"clare",      from:"clare",      to:"springfield", color:"#4fa8a0", label:"Clare → Springfield" },
+      { id:"limerick",   from:"limerick",   to:"torrington",  color:"#4fa8a0", label:"1906 · Limerick → Torrington" },
+      { id:"tipperary",  from:"tipperary",  to:"torrington",  color:"#4fa8a0", label:"Tipperary → Torrington" },
+      { id:"kildare",    from:"kildare",    to:"pittsfield",  color:"#5f9676", label:"Kildare → Pittsfield" },
+      { id:"antrim",     from:"antrim",     to:"pittsfield",  color:"#5f9676", label:"Antrim → Pittsfield" },
+      { id:"yorkshire",  from:"yorkshire",  to:"springfield", color:"#a882b8", label:"Yorkshire → Wigan → MA" },
+      { id:"lancashire", from:"lancashire", to:"springfield", color:"#a882b8", label:"Wigan → Massachusetts" },
+      { id:"maskinonge", from:"maskinonge", to:"chicopee",    color:"#c97278", label:"Maskinongé → Chicopee & Springfield" }
+    ];
+
+    var HIGHLIGHT_ISO = { "372":1, "826":1, "124":1, "840":1 }; /* IE, UK, CA, US */
+    var REGION_ISO = { "372":1,"826":1,"124":1,"840":1,"250":1,"724":1,"620":1,"056":1,"528":1,"276":1,"208":1,"578":1,"352":1,"304":1,"442":1,"756":1 };
+
+    var VIEWS = {
+      atlantic: {
+        box: { type:"Feature", geometry:{ type:"LineString", coordinates:[[-79, 39.5], [2.5, 57.5]] } },
+        rotate: [37, 0],
+        parallels: [42, 54],
+        pad: 22
+      },
+      europe: {
+        box: { type:"Feature", geometry:{ type:"LineString", coordinates:[[-11.2, 50.8], [1.2, 56.2]] } },
+        rotate: [5, 0],
+        parallels: [51.5, 55.5],
+        pad: 34
+      },
+      america: {
+        box: { type:"Feature", geometry:{ type:"LineString", coordinates:[[-77.5, 40.3], [-67.5, 48.2]] } },
+        rotate: [72.5, 0],
+        parallels: [41.5, 47],
+        pad: 34
+      }
+    };
+
+    var svg = d3.select(svgEl);
+
+    function showTip(ev, place){
+      if(!tipEl || !stageEl) return;
+      var rect = stageEl.getBoundingClientRect();
+      var x = (ev.clientX || rect.left + rect.width / 2) - rect.left;
+      var y = (ev.clientY || rect.top + rect.height / 2) - rect.top;
+      x = Math.max(96, Math.min(rect.width - 96, x));
+      y = Math.max(54, y);
+      tipEl.innerHTML = "<b>" + place.name + "</b>" + place.sub;
+      tipEl.style.left = x + "px";
+      tipEl.style.top = y + "px";
+      tipEl.classList.add("show");
+    }
+    function hideTip(){
+      if(tipEl) tipEl.classList.remove("show");
+    }
+
+    function renderAtlas(){
+      if(!worldCountries) return;
+      svg.selectAll("*").remove();
+
+      var cfg = VIEWS[currentView] || VIEWS.atlantic;
+      var proj = d3.geoConicConformal()
+        .rotate(cfg.rotate)
+        .parallels(cfg.parallels)
+        .fitExtent([[cfg.pad, cfg.pad], [W - cfg.pad, H - cfg.pad]], cfg.box);
+      var path = d3.geoPath(proj);
+
+      /* Graticule */
+      var grat = d3.geoGraticule().step(currentView === "atlantic" ? [10, 5] : [2, 2]);
+      svg.append("path")
+        .datum(grat())
+        .attr("d", path)
+        .attr("fill", "none")
+        .attr("stroke", "#243248")
+        .attr("stroke-width", 0.7)
+        .attr("stroke-dasharray", "2 3")
+        .attr("opacity", 0.65);
+
+      /* Countries */
+      var landG = svg.append("g");
+      landG.selectAll("path")
+        .data(worldCountries.features)
+        .enter()
+        .append("path")
+        .attr("d", path)
+        .attr("fill", function(d){ return HIGHLIGHT_ISO[String(d.id)] ? "#1b2639" : "#111826"; })
+        .attr("stroke", function(d){ return HIGHLIGHT_ISO[String(d.id)] ? "#4d6386" : "#253145"; })
+        .attr("stroke-width", function(d){ return HIGHLIGHT_ISO[String(d.id)] ? 1.05 : 0.6; });
+
+      /* Geodesic migration arcs */
+      var arcsG = svg.append("g");
+      ROUTES.forEach(function(r, idx){
+        var p1 = PLACES[r.from], p2 = PLACES[r.to];
+        if(!p1 || !p2) return;
+        var interp = d3.geoInterpolate(p1.coords, p2.coords);
+        var pts = [];
+        for(var t = 0; t <= 1.001; t += 0.04){
+          pts.push(interp(Math.min(1, t)));
+        }
+        var lineFeature = { type:"Feature", geometry:{ type:"LineString", coordinates:pts } };
+        var isDim = highlightKey && highlightKey !== r.id;
+        var isHi = highlightKey && highlightKey === r.id;
+
+        var pEl = arcsG.append("path")
+          .datum(lineFeature)
+          .attr("d", path)
+          .attr("fill", "none")
+          .attr("stroke", r.color)
+          .attr("stroke-width", isHi ? 3.2 : (currentView === "atlantic" ? 1.8 : 2.1))
+          .attr("stroke-linecap", "round")
+          .attr("opacity", isDim ? 0.14 : (isHi ? 1 : 0.82));
+
+        try {
+          var len = pEl.node().getTotalLength();
+          if(len > 0 && !highlightKey){
+            pEl.attr("stroke-dasharray", len + " " + len)
+               .attr("stroke-dashoffset", len)
+               .transition()
+               .duration(950)
+               .delay(80 + idx * 55)
+               .ease(d3.easeCubicOut)
+               .attr("stroke-dashoffset", 0);
+          }
+        } catch(err){}
+      });
+
+      /* Ocean / regional watermarks in Atlantic view */
+      if(currentView === "atlantic"){
+        var oceanPt = proj([-37, 46.2]);
+        if(oceanPt){
+          svg.append("text")
+            .attr("x", oceanPt[0]).attr("y", oceanPt[1])
+            .attr("text-anchor", "middle")
+            .attr("fill", "#4c5f7d")
+            .attr("font-family", "Libre Franklin, sans-serif")
+            .attr("font-size", 11)
+            .attr("letter-spacing", "0.34em")
+            .text("NORTH ATLANTIC OCEAN");
+        }
+        var regionLabels = [
+          { text:"IRELAND", sub:"7 counties", coords:[-8.2, 56.1], color:"#80cbc4" },
+          { text:"ENGLAND", sub:"Yorkshire & Lancashire", coords:[-1.3, 55.6], color:"#c9a9d6" },
+          { text:"OLD QUEBEC", sub:"Maskinongé", coords:[-72.8, 48.0], color:"#dfa0a5" },
+          { text:"NEW ENGLAND", sub:"MA & CT", coords:[-71.2, 40.2], color:"#e5cc95" }
+        ];
+        regionLabels.forEach(function(rl){
+          var xy = proj(rl.coords);
+          if(!xy) return;
+          svg.append("text")
+            .attr("x", xy[0]).attr("y", xy[1])
+            .attr("text-anchor", "middle")
+            .attr("fill", rl.color)
+            .attr("font-family", "Libre Franklin, sans-serif")
+            .attr("font-size", 11.5)
+            .attr("font-weight", 700)
+            .attr("letter-spacing", "0.18em")
+            .text(rl.text);
+          svg.append("text")
+            .attr("x", xy[0]).attr("y", xy[1] + 14)
+            .attr("text-anchor", "middle")
+            .attr("fill", "#93a0b8")
+            .attr("font-family", "Libre Franklin, sans-serif")
+            .attr("font-size", 10)
+            .text(rl.sub);
+        });
+      }
+
+      /* Pins & Detailed Labels */
+      var pinsG = svg.append("g");
+      Object.keys(PLACES).forEach(function(key){
+        var pl = PLACES[key];
+        var xy = proj(pl.coords);
+        if(!xy || xy[0] < -20 || xy[0] > W + 20 || xy[1] < -20 || xy[1] > H + 20) return;
+
+        var color = pl.group === "dest" ? "#e5cc95"
+                  : pl.group === "quebec" ? "#c97278"
+                  : pl.group === "england" ? "#a882b8"
+                  : "#4fa8a0";
+        var isDest = pl.group === "dest";
+        var isHi = highlightKey === key;
+
+        if(isDest || isHi){
+          pinsG.append("circle")
+            .attr("cx", xy[0]).attr("cy", xy[1])
+            .attr("r", isHi ? 12 : 9)
+            .attr("fill", "none")
+            .attr("stroke", color)
+            .attr("stroke-width", 1.2)
+            .attr("opacity", 0.48);
+        }
+
+        pinsG.append("circle")
+          .attr("cx", xy[0]).attr("cy", xy[1])
+          .attr("r", isDest ? 4.8 : 4.1)
+          .attr("fill", color)
+          .attr("stroke", "#0b1019")
+          .attr("stroke-width", 1.4)
+          .style("cursor", "pointer")
+          .on("mouseenter", function(ev){ showTip(ev, pl); })
+          .on("mousemove", function(ev){ showTip(ev, pl); })
+          .on("mouseleave", hideTip)
+          .on("click", function(ev){
+            ev.stopPropagation();
+            showTip(ev, pl);
+          });
+
+        /* Show crisp town/county labels on zoomed regional views */
+        var showLabel = (currentView === "europe" && (pl.group === "ireland" || pl.group === "england"))
+                     || (currentView === "america" && (pl.group === "quebec" || pl.group === "dest"));
+        if(showLabel){
+          var lx = xy[0] + (pl.dx || 10);
+          var ly = xy[1] + (pl.dy || 4);
+          pinsG.append("text")
+            .attr("x", lx).attr("y", ly)
+            .attr("text-anchor", pl.anchor || "start")
+            .attr("fill", "#0b1019")
+            .attr("stroke", "#0b1019")
+            .attr("stroke-width", 4)
+            .attr("stroke-linejoin", "round")
+            .attr("font-family", "Libre Franklin, sans-serif")
+            .attr("font-size", 12)
+            .attr("font-weight", 700)
+            .text(pl.name);
+          pinsG.append("text")
+            .attr("x", lx).attr("y", ly)
+            .attr("text-anchor", pl.anchor || "start")
+            .attr("fill", isDest ? "#f6f1e6" : "#dce5f4")
+            .attr("font-family", "Libre Franklin, sans-serif")
+            .attr("font-size", 12)
+            .attr("font-weight", 700)
+            .text(pl.name);
+        }
+      });
+    }
+
+    /* Wire up view tabs */
+    document.querySelectorAll("[data-atlas-view]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        currentView = btn.getAttribute("data-atlas-view");
+        document.querySelectorAll("[data-atlas-view]").forEach(function(b){
+          var on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        hideTip();
+        renderAtlas();
+      });
+    });
+
+    /* Wire up county pills below map to highlight individual routes */
+    var pillMap = {
+      "limerick":"limerick", "tipperary":"tipperary", "clare":"clare",
+      "sligo":"sligo", "cork":"cork", "kildare":"kildare", "antrim":"antrim",
+      "yorkshire":"yorkshire", "lancashire":"lancashire", "maskinong":"maskinonge"
+    };
+    document.querySelectorAll('[data-title="The Convergence"] .place').forEach(function(pill){
+      var txt = pill.textContent.toLowerCase();
+      var matched = null;
+      Object.keys(pillMap).forEach(function(k){ if(txt.indexOf(k) !== -1) matched = pillMap[k]; });
+      if(matched){
+        pill.style.cursor = "pointer";
+        pill.addEventListener("click", function(){
+          highlightKey = (highlightKey === matched) ? null : matched;
+          document.querySelectorAll('[data-title="The Convergence"] .place').forEach(function(p){
+            p.classList.toggle("active-pill", highlightKey !== null && p === pill);
+          });
+          if(statusEl){
+            statusEl.textContent = highlightKey ? ("Highlighting " + PLACES[highlightKey].name + " · tap again to reset") : "Tap a view or pin to inspect routes";
+          }
+          renderAtlas();
+        });
+      }
+    });
+
+    stageEl.addEventListener("click", hideTip);
+
+
+    /* Render all 7 compact chapter mini-maps using the shared Natural Earth 50m dataset */
+    function renderAllMiniMaps(){
+      if(!worldCountries) return;
+      var MINI_SPECS = {
+        barnsley: {
+          box: [[-10.5, 51.4], [0.6, 55.6]], rotate:[4.8, 0], parallels:[52, 55],
+          routes: [
+            { from:[-6.356, 53.718], to:[-1.481, 53.553], color:"#a882b8" },
+            { from:[-1.481, 53.553], to:[-2.631, 53.544], color:"#e5cc95" }
+          ],
+          pins: [
+            { coords:[-6.356, 53.718], label:"Drogheda, Ireland", color:"#4fa8a0", dx:-10, dy:-6, anchor:"end" },
+            { coords:[-1.481, 53.553], label:"Barnsley, England", color:"#a882b8", dx:10, dy:-6, anchor:"start", dest:true },
+            { coords:[-2.631, 53.544], label:"Wigan", color:"#e5cc95", dx:-10, dy:16, anchor:"end" }
+          ],
+          tag: { coords:[-4.5, 54.45], text:"IRISH SEA" }
+        },
+        skehanagh: {
+          box: [[-11.0, 51.2], [-5.2, 55.4]], rotate:[8.0, 0], parallels:[52, 54.5],
+          routes: [],
+          pins: [
+            { coords:[-9.102, 52.525], label:"Skehanagh & Ardagh", color:"#cf7a4a", dx:12, dy:-4, anchor:"start", dest:true },
+            { coords:[-8.630, 52.668], label:"Limerick", color:"#e5cc95", dx:10, dy:-10, anchor:"start" },
+            { coords:[-8.486, 51.897], label:"Cork", color:"#8d95a6", dx:10, dy:8, anchor:"start" },
+            { coords:[-6.260, 53.350], label:"Dublin", color:"#8d95a6", dx:-10, dy:-8, anchor:"end" }
+          ],
+          tag: { coords:[-9.7, 53.85], text:"WEST LIMERICK · MUNSTER" }
+        },
+        famine: {
+          box: [[-78, 39.5], [1, 56.5]], rotate:[38, 0], parallels:[42, 54],
+          routes: [
+            { from:[-8.359, 52.185], to:[-72.600, 42.583], color:"#4fa8a0" }
+          ],
+          pins: [
+            { coords:[-8.359, 52.185], label:"Glanworth, Co. Cork", color:"#4fa8a0", dx:-10, dy:16, anchor:"end" },
+            { coords:[-72.600, 42.583], label:"Greenfield, MA", color:"#e5cc95", dx:10, dy:14, anchor:"start", dest:true }
+          ],
+          tag: { coords:[-39, 52.5], text:"1847 CROSSING · BLACK ’47" }
+        },
+        wigan: {
+          box: [[-78, 39.5], [3, 56.5]], rotate:[37, 0], parallels:[42, 54],
+          routes: [
+            { from:[-2.631, 53.544], to:[-72.741, 42.603], color:"#7d8ea3" },
+            { from:[-1.481, 53.553], to:[-72.600, 42.583], color:"#a882b8" }
+          ],
+          pins: [
+            { coords:[-2.631, 53.544], label:"Wigan", color:"#7d8ea3", dx:-10, dy:14, anchor:"end" },
+            { coords:[-1.481, 53.553], label:"Barnsley", color:"#a882b8", dx:10, dy:-6, anchor:"start" },
+            { coords:[-72.741, 42.603], label:"Western MA", color:"#e5cc95", dx:10, dy:14, anchor:"start", dest:true }
+          ],
+          tag: { coords:[-38, 52.8], text:"SEPARATE CROSSINGS → MARRIED IN MA" }
+        },
+        baltic: {
+          box: [[-78, 39.0], [1, 56.5]], rotate:[38, 0], parallels:[42, 54],
+          routes: [
+            { from:[-8.630, 52.668], to:[-73.121, 41.801], color:"#cf7a4a" }
+          ],
+          pins: [
+            { coords:[-8.630, 52.668], label:"Co. Limerick", color:"#cf7a4a", dx:-10, dy:16, anchor:"end" },
+            { coords:[-73.121, 41.801], label:"Torrington, CT", color:"#e5cc95", dx:10, dy:14, anchor:"start", dest:true }
+          ],
+          tag: { coords:[-39, 52.5], text:"SS BALTIC · OCTOBER 1906" }
+        },
+        emly: {
+          box: [[-78, 39.0], [1, 56.5]], rotate:[38, 0], parallels:[42, 54],
+          routes: [
+            { from:[-8.155, 52.476], to:[-73.121, 41.801], color:"#c99c4e" },
+            { from:[-8.630, 52.668], to:[-73.121, 41.801], color:"#cf7a4a" }
+          ],
+          pins: [
+            { coords:[-8.155, 52.476], label:"Emly, Co. Tipperary", color:"#c99c4e", dx:-8, dy:18, anchor:"end" },
+            { coords:[-8.630, 52.668], label:"Co. Limerick", color:"#cf7a4a", dx:-10, dy:-8, anchor:"end" },
+            { coords:[-73.121, 41.801], label:"Torrington, CT", color:"#e5cc95", dx:10, dy:14, anchor:"start", dest:true }
+          ],
+          tag: { coords:[-39, 52.4], text:"FITZGERALD & ADAMS LINES JOIN" }
+        },
+        cedric: {
+          box: [[-78, 39.0], [1, 56.8]], rotate:[38, 0], parallels:[42, 54],
+          routes: [
+            { from:[-8.476, 54.277], to:[-8.295, 51.850], color:"#e5cc95" },
+            { from:[-8.295, 51.850], to:[-72.590, 42.101], color:"#4fa8a0" }
+          ],
+          pins: [
+            { coords:[-8.476, 54.277], label:"Co. Sligo", color:"#e5cc95", dx:-10, dy:-6, anchor:"end" },
+            { coords:[-8.295, 51.850], label:"Queenstown", color:"#4fa8a0", dx:-8, dy:18, anchor:"end" },
+            { coords:[-72.590, 42.101], label:"Springfield, MA", color:"#e5cc95", dx:10, dy:14, anchor:"start", dest:true }
+          ],
+          tag: { coords:[-39, 52.2], text:"SS CEDRIC · JUNE 1903 · $16" }
+        },
+        coogan: {
+          box: [[-78, 39.5], [1, 57.0]], rotate:[38, 0], parallels:[42, 54],
+          routes: [
+            { from:[-6.503, 53.364], to:[-6.280, 54.865], color:"#80b896" },
+            { from:[-6.280, 54.865], to:[-73.245, 42.450], color:"#5f9676" },
+            { from:[-73.245, 42.450], to:[-72.590, 42.101], color:"#e5cc95" }
+          ],
+          pins: [
+            { coords:[-6.503, 53.364], label:"Leixlip, Kildare", color:"#80b896", dx:-10, dy:15, anchor:"end" },
+            { coords:[-6.280, 54.865], label:"Ballymena, Antrim", color:"#5f9676", dx:-10, dy:-8, anchor:"end" },
+            { coords:[-73.245, 42.450], label:"Pittsfield & Springfield", color:"#e5cc95", dx:10, dy:14, anchor:"start", dest:true }
+          ],
+          tag: { coords:[-39, 53.2], text:"KILDARE → ANTRIM → THE BERKSHIRES" }
+        },
+        quebec: {
+          box: [[-78.5, 40.2], [-66.5, 48.2]], rotate:[72.5, 0], parallels:[41.5, 47],
+          routes: [
+            { from:[-73.016, 46.228], to:[-72.608, 42.149], color:"#c97278" }
+          ],
+          pins: [
+            { coords:[-73.016, 46.228], label:"Saint-Léon & Yamachiche, QC", color:"#c97278", dx:12, dy:-4, anchor:"start" },
+            { coords:[-72.608, 42.149], label:"Chicopee & Springfield, MA", color:"#e5cc95", dx:12, dy:10, anchor:"start", dest:true }
+          ],
+          tag: { coords:[-69.8, 44.3], text:"CONNECTICUT RIVER VALLEY" }
+        }
+      };
+
+      function renderOneMiniMap(card){
+        if(!card || card.getAttribute("data-rendered") === "1") return;
+        var key = card.getAttribute("data-minimap");
+        var spec = MINI_SPECS[key];
+        var mSvgEl = card.querySelector("svg");
+        if(!spec || !mSvgEl) return;
+        card.setAttribute("data-rendered", "1");
+
+        var mW = 760, mH = 324;
+        var mSvg = d3.select(mSvgEl);
+        mSvg.selectAll("*").remove();
+
+        var boxFeat = { type:"Feature", geometry:{ type:"LineString", coordinates:spec.box } };
+        var mProj = d3.geoConicConformal()
+          .rotate(spec.rotate)
+          .parallels(spec.parallels)
+          .fitExtent([[18, 16], [mW - 18, mH - 16]], boxFeat);
+        var mPath = d3.geoPath(mProj);
+
+        /* Subtle graticule */
+        var step = key === "quebec" ? [2, 2] : [10, 5];
+        mSvg.append("path")
+          .datum(d3.geoGraticule().step(step)())
+          .attr("d", mPath)
+          .attr("fill", "none")
+          .attr("stroke", "#223047")
+          .attr("stroke-width", 0.65)
+          .attr("stroke-dasharray", "2 3")
+          .attr("opacity", 0.6);
+
+        /* Real Natural Earth 50m coastlines */
+        mSvg.append("g")
+          .selectAll("path")
+          .data(worldCountries.features)
+          .enter()
+          .append("path")
+          .attr("d", mPath)
+          .attr("fill", function(d){ return HIGHLIGHT_ISO[String(d.id)] ? "#1b2639" : "#111826"; })
+          .attr("stroke", function(d){ return HIGHLIGHT_ISO[String(d.id)] ? "#4d6386" : "#253145"; })
+          .attr("stroke-width", function(d){ return HIGHLIGHT_ISO[String(d.id)] ? 1.0 : 0.55; });
+
+        /* Geodesic routes */
+        var rG = mSvg.append("g");
+        spec.routes.forEach(function(r){
+          var interp = d3.geoInterpolate(r.from, r.to);
+          var pts = [];
+          for(var t = 0; t <= 1.001; t += 0.04) pts.push(interp(Math.min(1, t)));
+          var line = { type:"Feature", geometry:{ type:"LineString", coordinates:pts } };
+          /* Soft glow under-stroke */
+          rG.append("path")
+            .datum(line).attr("d", mPath)
+            .attr("fill", "none").attr("stroke", r.color)
+            .attr("stroke-width", 5.5).attr("opacity", 0.18).attr("stroke-linecap", "round");
+          /* Crisp route arc */
+          rG.append("path")
+            .datum(line).attr("d", mPath)
+            .attr("fill", "none").attr("stroke", r.color)
+            .attr("stroke-width", 2.2).attr("opacity", 0.95).attr("stroke-linecap", "round");
+        });
+
+        /* Mid-arc ocean/valley caption */
+        if(spec.tag){
+          var txy = mProj(spec.tag.coords);
+          if(txy){
+            mSvg.append("text")
+              .attr("x", txy[0]).attr("y", txy[1])
+              .attr("text-anchor", "middle")
+              .attr("fill", "#6c7f9e")
+              .attr("font-family", "Libre Franklin, sans-serif")
+              .attr("font-size", 9.5)
+              .attr("font-weight", 700)
+              .attr("letter-spacing", "0.18em")
+              .text(spec.tag.text);
+          }
+        }
+
+        /* Pins & haloed labels */
+        var pG = mSvg.append("g");
+        spec.pins.forEach(function(pin){
+          var xy = mProj(pin.coords);
+          if(!xy) return;
+          if(pin.dest){
+            pG.append("circle").attr("cx", xy[0]).attr("cy", xy[1]).attr("r", 10)
+              .attr("fill", "none").attr("stroke", pin.color).attr("stroke-width", 1.2).attr("opacity", 0.5);
+          }
+          pG.append("circle").attr("cx", xy[0]).attr("cy", xy[1]).attr("r", pin.dest ? 4.8 : 4.2)
+            .attr("fill", pin.color).attr("stroke", "#0b1019").attr("stroke-width", 1.5);
+
+          var lx = xy[0] + (pin.dx || 10);
+          var ly = xy[1] + (pin.dy || 4);
+          pG.append("text").attr("x", lx).attr("y", ly)
+            .attr("text-anchor", pin.anchor || "start")
+            .attr("fill", "#0b1019").attr("stroke", "#0b1019").attr("stroke-width", 4).attr("stroke-linejoin", "round")
+            .attr("font-family", "Libre Franklin, sans-serif").attr("font-size", 11.5).attr("font-weight", 700)
+            .text(pin.label);
+          pG.append("text").attr("x", lx).attr("y", ly)
+            .attr("text-anchor", pin.anchor || "start")
+            .attr("fill", pin.dest ? "#f6f1e6" : "#dce5f4")
+            .attr("font-family", "Libre Franklin, sans-serif").attr("font-size", 11.5).attr("font-weight", 700)
+            .text(pin.label);
+        });
+      }
+      window.__renderOneMiniMap = renderOneMiniMap;
+      var activeSlide = document.querySelector(".slide.active");
+      if(activeSlide){
+        var activeCard = activeSlide.querySelector("[data-minimap]");
+        if(activeCard) renderOneMiniMap(activeCard);
+      }
+    }
+
+    window.__renderSlideMap = function(slide){
+      if(!worldCountries || !slide) return;
+      if(slide.querySelector("#atlasSvg") && !svgEl.getAttribute("data-rendered")){
+        svgEl.setAttribute("data-rendered", "1");
+        renderAtlas();
+      }
+      var mc = slide.querySelector("[data-minimap]");
+      if(mc && window.__renderOneMiniMap){ window.__renderOneMiniMap(mc); }
+    };
+
+    /* Load lightweight Natural Earth 110m TopoJSON and keep only North Atlantic region countries */
+    if(statusEl) statusEl.textContent = "Loading Natural Earth coastline data…";
+    fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(topo){
+        var all = topojson.feature(topo, topo.objects.countries);
+        worldCountries = {
+          type: "FeatureCollection",
+          features: all.features.filter(function(f){ return !!REGION_ISO[String(f.id)]; })
+        };
+        if(statusEl) statusEl.textContent = "Tap a view, pin, or county pill to inspect routes";
+        renderAllMiniMaps();
+        var activeSlide = document.querySelector(".slide.active");
+        if(activeSlide && window.__renderSlideMap){ window.__renderSlideMap(activeSlide); }
+      })
+      .catch(function(){
+        if(statusEl) statusEl.textContent = "Connect to the internet to load Natural Earth coastlines.";
+      });
+  })();
+
+</script>
+</body>
+</html>
